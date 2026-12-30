@@ -288,22 +288,17 @@ say pancake(flour, eggs);</code></pre>
   <section id="install">
     <h2>🚀 導入手順</h2>
     <ol class="steps">
-      <li>Python 3.11 以上を用意し、リポジトリを取得します。
-<pre><code>git clone https://github.com/aurora-sauce/aurorasauce.git
-cd aurorasauce</code></pre></li>
-      <li>仮想環境を作って有効化します。
-<pre><code>python -m venv .venv
-# macOS / Linux
-source .venv/bin/activate
-# Windows PowerShell
-.venv\Scripts\Activate.ps1</code></pre></li>
-      <li>インストールします（使うだけならこれで十分です。開発する場合は <code>python -m pip install -e ".[dev]"</code>）。
-<pre><code>python -m pip install .</code></pre></li>
+      <li>Python 3.11 以上を用意します。</li>
+      <li>PyPIからインストールします（使うだけならこれで十分です）。
+<pre><code>python -m pip install aurora-sauce-language
+asl --version</code></pre>
+開発版をgitから入れたい場合や、開発に参加する場合はリポジトリを取得して
+<code>python -m pip install -e ".[dev]"</code> を使ってください。</li>
       <li>最初のサンプルを実行します。
 <pre><code>asl run examples/hello.asl
 asl repl</code></pre></li>
     </ol>
-    <p>配布ファイル（wheel / sdist）は <a href="https://github.com/aurora-sauce/aurorasauce/releases">GitHubのリリース</a> からも取得できます。</p>
+    <p>配布ファイル（wheel / sdist）はPyPIのほか <a href="https://github.com/aurora-sauce/aurorasauce/releases">GitHubのリリース</a> からも取得できます。</p>
     <h3>コマンド一覧</h3>
     <div class="table-wrap"><table>
       <tbody><tr><th>コマンド</th><th>意味</th></tr>

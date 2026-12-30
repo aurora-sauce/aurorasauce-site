@@ -17,6 +17,7 @@ The site version follows the core release version
 ### Changed
 
 - Version shown on the site updated to v2.70.1, following the core.
+- Install instructions switched to the PyPI form now that 2.70.1 is published.
 
 ## [2.70.0] - 2026-12-29
 
