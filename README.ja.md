@@ -2,15 +2,41 @@
 
 # 📌 公式サイト
 
-Aurora Sauce Language の公式サイトです。ビルド不要の静的HTML 1ファイルで、
-Vercel のプロジェクトのルートディレクトリをリポジトリ直下にして公開します。
+Aurora Sauce Language の公式サイトとプレイグラウンドです。
+公開先は https://aurorasauce.vercel.app です。
 
-## 💡 置き場所の判断
+ビルド不要の静的HTML/CSS/JSで、言語のドキュメントの正本は
+[本体リポジトリ](https://github.com/aurora-sauce/aurorasauce) です。
+このサイトは入口と要約で、表示する版は本体のリリース版に
+追随します。
 
-- 公式サイトは本体専用リポジトリ に置く。言語本体・サンプル・
-  ドキュメントと版をそろえて更新でき、別リポジトリの管理が増えないため
-- Vercel 側はリポジトリ直下を公開対象にし、Python 本体の
-  ビルドとは切り離す
-- 見た目はオーロラとソースをイメージし、オーロラの光の帯
-  （緑・紫・青）と皿の上のソースを自作SVGで描く。ライトテーマへ
-  切り替えられる
+## 🖥️ ローカルプレビュー
+
+```bash
+python3 -m http.server 8000 --directory .
+```
+
+http://localhost:8000/ を開き、`index.html` と
+`playground.html` の両方を、スマホ幅の表示も含めて確認して
+ください。
+
+## 🧪 テスト
+
+```bash
+for f in *.js; do node --check "$f"; done
+node test/playground.test.js
+```
+
+CI でも push と PR のたびに同じ確認が走ります。
+
+## 🚀 デプロイ
+
+Vercel（プロジェクト `aurorasauce`、ルートディレクトリ `./`）へ
+公開しています。`main` へのマージで本番デプロイが自動で走ります。
+
+## 🐛 不具合の報告
+
+サイトの問題はこのリポジトリへイシューを立ててください。
+言語自体の不具合は
+[本体リポジトリ](https://github.com/aurora-sauce/aurorasauce/issues)
+へお願いします。
