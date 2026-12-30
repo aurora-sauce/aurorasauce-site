@@ -7,6 +7,15 @@ The site version follows the core release version
 
 ## [Unreleased]
 
+### Fixed
+
+- Playground canonical / `og:url` now use the clean URL
+  (`/playground`) served by Vercel instead of `/playground.html`.
+
+### Added
+
+- CI now also checks `og-image.png` and both READMEs.
+
 ### Added
 
 - README (English/Japanese) now covers local preview, tests,

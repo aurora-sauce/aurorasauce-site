@@ -23,5 +23,8 @@ jobs:
         run: |
           test -f index.html
           test -f playground.html
+          test -f og-image.png
+          test -f README.md
+          test -f README.ja.md
           for f in *.js; do node --check "$f"; done
           node test/playground.test.js
