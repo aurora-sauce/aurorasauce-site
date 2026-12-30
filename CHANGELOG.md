@@ -7,6 +7,10 @@ The site version follows the core release version
 
 ## [Unreleased]
 
+### Added
+
+- `robots.txt` and `sitemap.xml` (top page and playground), checked in CI.
+
 ### Fixed
 
 - Playground canonical / `og:url` now use the clean URL
