@@ -2,6 +2,8 @@
 
 # 🍅 Aurora Sauce Language official site
 
+![aurorasauce illustration: aurora-colored pot with geometric shapes](assets/aurorasauce-docs.jpg)
+
 [日本語](README.md) | [English](README.en.md)
 
 The official site and playground for [Aurora Sauce Language](https://github.com/aurora-sauce/aurorasauce), published at https://aurorasauce.vercel.app.

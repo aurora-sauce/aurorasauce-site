@@ -4,6 +4,8 @@
 
 # 📌 公式サイト
 
+![aurorasauce の流れ図：材料、レシピ、味見、仕上げる](assets/aurorasauce-flow.jpg)
+
 Aurora Sauce Language の公式サイトとプレイグラウンドです。
 公開先は https://aurorasauce.vercel.app です。
 
