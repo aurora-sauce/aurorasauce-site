@@ -35,3 +35,9 @@ Merging to `main` triggers a production deployment automatically.
 
 Open an issue in this repository for site problems. Language bugs
 belong in the [core repository](https://github.com/aurora-sauce/aurorasauce/issues).
+
+## 📚 Documentation
+
+- [Contributing](CONTRIBUTING.en.md) / [Security](SECURITY.en.md)
+- [Changelog](CHANGELOG.en.md)
+- [Release preparation draft](docs/release-draft.en.md)

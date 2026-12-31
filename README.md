@@ -40,3 +40,9 @@ Vercel（プロジェクト `aurorasauce`、ルートディレクトリ `./`）�
 言語自体の不具合は
 [本体リポジトリ](https://github.com/aurora-sauce/aurorasauce/issues)
 へお願いします。
+
+## 📚 ドキュメント
+
+- [コントリビューション](CONTRIBUTING.md) / [セキュリティ](SECURITY.md)
+- [更新履歴](CHANGELOG.md)
+- [リリース準備の下書き](docs/release-draft.md)

@@ -1,39 +1,29 @@
-# Changelog
+# 📝 更新履歴
 
-All notable changes to Aurora Sauce Language site are documented here.
-The format follows Keep a Changelog and Semantic Versioning.
-The site version follows the core release version
-([aurora-sauce/aurorasauce](https://github.com/aurora-sauce/aurorasauce)).
+[日本語](CHANGELOG.md) | [English](CHANGELOG.en.md)
+
+Aurora Sauce Language公式サイトの主な変更を記録します。形式は
+Keep a Changelog、版は本体（aurora-sauce/aurorasauce）の
+リリース版に追随します。日本語版が正本です。
 
 ## [Unreleased]
 
-- 本体リポジトリのドキュメント日本語正本化に合わせ、参照リンクを新ファイル名（日本語正本・英語版 `.en.md`）へ更新した
+### 追加
 
-### Added
-- 📌 READMEを日本語正本に統一した（日本語を `README.md`、英語を `README.en.md` とし、相互リンクと参照を更新）。
+- `robots.txt` と `sitemap.xml`（トップとプレイグラウンド）を追加し、CIで確認するようにした
+- 相対リンク切れ検査（`scripts/check_links.py`）、CONTRIBUTING・SECURITY（日本語正本・英語版）、リリース準備の下書き（`docs/release-draft.md`）を追加した
+- `og:image` / `twitter:image` を追加した
 
-- `robots.txt` and `sitemap.xml` (top page and playground), checked in CI.
+### 変更
 
-### Fixed
+- READMEを日本語正本に統一した（日本語を `README.md`、英語を `README.en.md` とし、相互リンクと参照を更新）
+- 表示版を本体v2.70.1へ追随させ、導入手順をPyPI形式へ切り替えた
+- ローカルプレビュー、テスト、デプロイ、報告先をREADMEへ明記した
+- CIをNode.js 24・Python 3.13へ更新し、手動実行と同時実行の打ち切り、相対リンク検査を追加した
 
-- Playground canonical / `og:url` now use the clean URL
-  (`/playground`) served by Vercel instead of `/playground.html`.
+### 修正
 
-### Added
-
-- CI now also checks `og-image.png` and both READMEs.
-
-### Added
-
-- README (English/Japanese) now covers local preview, tests,
-  deployment, and where to report problems.
-- `og:image` / `twitter:image` for link previews.
-- Dependabot for GitHub Actions (weekly).
-
-### Changed
-
-- Version shown on the site updated to v2.70.1, following the core.
-- Install instructions switched to the PyPI form now that 2.70.1 is published.
+- プレイグラウンドのcanonical / `og:url` を、Vercelが配信するクリーンURL（`/playground`）へ修正した
 
 ## [2.70.0] - 2026-12-29
 
