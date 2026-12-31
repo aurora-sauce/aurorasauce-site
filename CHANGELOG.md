@@ -8,6 +8,7 @@ The site version follows the core release version
 ## [Unreleased]
 
 ### Added
+- 📌 READMEを日本語正本に統一した（日本語を `README.md`、英語を `README.en.md` とし、相互リンクと参照を更新）。
 
 - README (English/Japanese) now covers local preview, tests,
   deployment, and where to report problems.
