@@ -8,6 +8,8 @@ Keep a Changelog、版は本体（aurora-sauce/aurorasauce）の
 
 ## [Unreleased]
 
+## [2.71.0] - 2026-12-31
+
 - docs・CONTRIBUTING・SECURITY等へ説明画像と流れ図を追加しました。
 - READMEへ生成バナー画像を追加しました。
 
@@ -20,7 +22,7 @@ Keep a Changelog、版は本体（aurora-sauce/aurorasauce）の
 ### 変更
 
 - READMEを日本語正本に統一した（日本語を `README.md`、英語を `README.en.md` とし、相互リンクと参照を更新）
-- 表示版を本体v2.70.1へ追随させ、導入手順をPyPI形式へ切り替えた
+- 表示版を本体v2.71.0へ追随させ、単体バイナリ（asl-go / asl-rust）の導入案内と更新履歴を追加した（前版では表示版を本体v2.70.1へ追随させ、導入手順をPyPI形式へ切り替えた）
 - ローカルプレビュー、テスト、デプロイ、報告先をREADMEへ明記した
 - CIをNode.js 24・Python 3.13へ更新し、手動実行と同時実行の打ち切り、相対リンク検査を追加した
 

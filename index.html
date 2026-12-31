@@ -251,7 +251,7 @@ ol.steps .code-wrap{margin:.5em 0}
     <p class="tagline">Code it. Mix it. Taste it.</p>
     <p class="lead">オーロラソースをテーマにした、料理レシピ風に書ける学習用の小さなプログラミング言語です。<code>add</code> で材料を加え、<code>recipe</code> で手順をまとめ、<code>serve</code> で出来上がりを渡す。材料を加えて、かき混ぜて、味見するようにプログラムを書けます。</p>
     <div class="facts">
-      <span>拡張子 <code>.asl</code></span><span>現在の版 v2.70.1</span>
+      <span>拡張子 <code>.asl</code></span><span>現在の版 v2.71.0</span>
       <span>Python 3.11 以上</span><span>実行時依存なし</span>
       <span>サンプル179件</span><span>Apache License 2.0</span>
     </div>
@@ -282,7 +282,7 @@ say pancake(flour, eggs);</code></pre>
       <div class="card"><h3>🧪 対話モード</h3><p><code>asl repl</code> で1行ずつ実行できます。<code>:help</code> で使い方を表示し、<code>:quit</code> で終了します。</p></div>
       <div class="card"><h3>📦 豊富な組み込み</h3><p>文字列、数値と割合、日付と時刻、ファイルとパス、リストと辞書、統計、乱数、正規表現、ハッシュと符号化、JSON・CSVなどのデータ形式まで、分野ごとに組み込みレシピが用意されています。</p></div>
     </div>
-    <p>現在の版は <strong>v2.70.1</strong>、実装は Python 3.11 以上で、実行時の依存はありません。まだ開発中（pre-alpha）で、言語仕様と実装は変わることがあります。汎用の実務言語ではなく、プログラミングの考え方を小さく試すための学習用言語です。</p>
+    <p>現在の版は <strong>v2.71.0</strong> です。Python不要の単体バイナリ（<code>asl-go</code> / <code>asl-rust</code>）をGitHubリリースから入手でき、Python版はPyPIから導入できます。Python版は Python 3.11 以上で、実行時の依存はありません。まだ開発中（pre-alpha）で、言語仕様と実装は変わることがあります。汎用の実務言語ではなく、プログラミングの考え方を小さく試すための学習用言語です。</p>
   </section>
 
   <section id="install">
@@ -298,7 +298,7 @@ asl --version</code></pre>
 <pre><code>asl run examples/hello.asl
 asl repl</code></pre></li>
     </ol>
-    <p>配布ファイル（wheel / sdist）はPyPIのほか <a href="https://github.com/aurora-sauce/aurorasauce/releases">GitHubのリリース</a> からも取得できます。</p>
+    <p>単体バイナリ（<code>asl-go</code> / <code>asl-rust</code>、各4プラットフォーム）と配布ファイル（wheel / sdist）は <a href="https://github.com/aurora-sauce/aurorasauce/releases">GitHubのリリース</a> から取得できます。wheel / sdistはPyPIからも取得できます。</p>
     <h3>コマンド一覧</h3>
     <div class="table-wrap"><table>
       <tbody><tr><th>コマンド</th><th>意味</th></tr>
@@ -398,6 +398,7 @@ say sugarr;</code></pre>
   <section id="history">
     <h2>📜 更新履歴</h2>
     <ul>
+      <li><strong>v2.71.0</strong>（2026-12-31）— Python不要の単体実行系asl-go / asl-rustを追加し、ドキュメントを日本語正本へ統一</li>
       <li><strong>v2.70.1</strong>（2026-12-30）— 公式サイトとVS Code拡張を専用リポジトリへ分離し、本体をaurora-sauce組織へ移管。リリース自動化と導入案内の整備</li>
       <li><strong>v2.70.0</strong>（2026-12-26）— 外部提供の改善。プレイグラウンド、VS Code 拡張と言語サーバー、整形、「もしかして」候補の拡充、サンプルと読み順、英語ドキュメント</li>
       <li><strong>v2.69.0</strong>（2026-12-25）— 日付と時刻の拡充16。年代・世紀・千年紀の月数、過ぎた週数と残り週数、過ぎた営業日と週末の日数</li>
