@@ -1,37 +1,52 @@
-# 🍅 Aurora Sauce Language official site
+![aurorasauce バナー：オーロラ色の湯気が立つソースの器とトマト](assets/aurorasauce-banner.jpg)
 
-[English](README.md) | [日本語](README.ja.md)
+[日本語](README.md) | [English](README.en.md)
 
-The official site and playground for [Aurora Sauce Language](https://github.com/aurora-sauce/aurorasauce), published at https://aurorasauce.vercel.app.
+# 📌 公式サイト
 
-Static HTML/CSS/JS with no build step. The language documentation in the
-core repository is the source of truth; this site is the entrance and summary.
-The version shown on the site follows the core release version.
+![aurorasauce の流れ図：材料、レシピ、味見、仕上げる](assets/aurorasauce-flow.jpg)
 
-## 🖥️ Local preview
+Aurora Sauce Language の公式サイトとプレイグラウンドです。
+公開先は https://aurorasauce.vercel.app です。
+
+ビルド不要の静的HTML/CSS/JSで、言語のドキュメントの正本は
+[本体リポジトリ](https://github.com/aurora-sauce/aurorasauce) です。
+このサイトは入口と要約で、表示する版は本体のリリース版に
+追随します。
+
+## 🖥️ ローカルプレビュー
 
 ```bash
 python3 -m http.server 8000 --directory .
 ```
 
-Then open http://localhost:8000/ and check both `index.html` and
-`playground.html`, including a smartphone-width view.
+http://localhost:8000/ を開き、`index.html` と
+`playground.html` の両方を、スマホ幅の表示も含めて確認して
+ください。
 
-## 🧪 Tests
+## 🧪 テスト
 
 ```bash
 for f in *.js; do node --check "$f"; done
 node test/playground.test.js
 ```
 
-CI runs the same checks on every push and pull request.
+CI でも push と PR のたびに同じ確認が走ります。
 
-## 🚀 Deployment
+## 🚀 デプロイ
 
-Deployed on Vercel (project `aurorasauce`, root directory `./`).
-Merging to `main` triggers a production deployment automatically.
+Vercel（プロジェクト `aurorasauce`、ルートディレクトリ `./`）へ
+公開しています。`main` へのマージで本番デプロイが自動で走ります。
 
-## 🐛 Reporting problems
+## 🐛 不具合の報告
 
-Open an issue in this repository for site problems. Language bugs
-belong in the [core repository](https://github.com/aurora-sauce/aurorasauce/issues).
+サイトの問題はこのリポジトリへイシューを立ててください。
+言語自体の不具合は
+[本体リポジトリ](https://github.com/aurora-sauce/aurorasauce/issues)
+へお願いします。
+
+## 📚 ドキュメント
+
+- [コントリビューション](CONTRIBUTING.md) / [セキュリティ](SECURITY.md)
+- [更新履歴](CHANGELOG.md)
+- [リリース準備の下書き](docs/release-draft.md)
