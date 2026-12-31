@@ -1,3 +1,5 @@
+![aurorasauce バナー：オーロラ色の湯気が立つソースの器とトマト](assets/aurorasauce-banner.jpg)
+
 [日本語](README.md) | [English](README.en.md)
 
 # 📌 公式サイト

@@ -8,6 +8,8 @@ Keep a Changelog、版は本体（aurora-sauce/aurorasauce）の
 
 ## [Unreleased]
 
+- READMEへ生成バナー画像を追加しました。
+
 ### 追加
 
 - `robots.txt` と `sitemap.xml`（トップとプレイグラウンド）を追加し、CIで確認するようにした
