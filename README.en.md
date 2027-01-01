@@ -66,7 +66,7 @@ Open `http://localhost:8000/` and `http://localhost:8000/playground.html`, check
 | --- | --- | --- |
 | [aurora-sauce/aurorasauce](https://github.com/aurora-sauce/aurorasauce) | Core runtimes (Go / Rust / Python), 179 examples, canonical docs | [v2.71.0](https://github.com/aurora-sauce/aurorasauce/releases/tag/v2.71.0) / [PyPI](https://pypi.org/project/aurora-sauce-language/) |
 | [aurora-sauce/aurorasauce-site](https://github.com/aurora-sauce/aurorasauce-site) | Official site & playground (this repo) | [aurorasauce.vercel.app](https://aurorasauce.vercel.app/) |
-| [aurora-sauce/vscode-aurorasauce](https://github.com/aurora-sauce/vscode-aurorasauce) | VS Code extension (highlight, completion, diagnostics, formatting) | [Marketplace](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce) / [v0.1.3](https://github.com/aurora-sauce/vscode-aurorasauce/releases/tag/v0.1.3) |
+| [aurora-sauce/vscode-aurorasauce](https://github.com/aurora-sauce/vscode-aurorasauce) | VS Code extension (highlight, completion, diagnostics, formatting) | [Marketplace](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce) / [v0.1.4](https://github.com/aurora-sauce/vscode-aurorasauce/releases/tag/v0.1.4) |
 | [aurora-sauce/.github](https://github.com/aurora-sauce/.github) | Organization profile | [github.com/aurora-sauce](https://github.com/aurora-sauce) |
 
 ## 📚 Documentation

@@ -9,11 +9,15 @@ The Japanese [CHANGELOG.md](CHANGELOG.md) is canonical for the Aurora Sauce Lang
 | Version | Date | Highlights |
 | --- | --- | --- |
 | `2.71.1` | 2027-01-01 | Site-only patch: sync playground sample selection and reset output (core remains `v2.71.0`) |
-| `[Unreleased]` | — | Next site update |
+| `[Unreleased]` | — | Sync VS Code extension label to published `v0.1.4` (core remains `v2.71.0`) |
 | `2.71.0` | 2026-12-31 | Tracked core `v2.71.0` (`asl-go` / `asl-rust`), Japanese-canonical docs, images, CI, link checker |
 | `2.70.0` | 2026-12-29 | Initial standalone repository split from the core repository |
 
 ## [Unreleased]
+
+### Changed
+- Updated the VS Code extension (`aurora-sauce/vscode-aurorasauce`) label and release links to published `v0.1.4` (`i-mabu.aurorasauce` / VSIX) in `index.html`, `README.md`, and `README.en.md`.
+- Kept core version labels at published `v2.71.0` (docs/version-label sync only; no site version bump).
 
 ## [2.71.1] - 2027-01-01
 
