@@ -6,10 +6,10 @@ Draft preparation notes for the next update to the Aurora Sauce Language officia
 
 | Item | Details |
 | --- | --- |
-| Scope | Site-only patch `2.71.1`; the latest published core release remains `v2.71.0` |
+| Scope | Site-only patch `2.71.1`; the latest published core release tracked is `v2.71.3` |
 | Change list source | Site SemVer in [CHANGELOG.md](../CHANGELOG.md) |
 | Deploy trigger | Merging to `main` triggers the production Vercel deployment |
-| Guardrail | Site `2.71.1` does not change core versions, binaries, or download URLs. Keep site-displayed core version and links at published `v2.71.0`; do not describe unreleased core features (including installers or self-update) as shipped. |
+| Guardrail | Site `2.71.1` does not change core versions, binaries, or download URLs. Keep site-displayed core version and links aligned with published `v2.71.3`, and note that external Homebrew tap / Scoop bucket repositories are unpublished. |
 
 ## Before / After
 

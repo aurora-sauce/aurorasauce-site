@@ -5,7 +5,7 @@
 # 🍅 Aurora Sauce Language Official Site
 
 The official site and browser playground for [Aurora Sauce Language](https://github.com/aurora-sauce/aurorasauce).
-Built with static HTML / CSS / JS (no build step). Language and download information tracks the latest published core release (**v2.71.0**). The site's changelog uses an independent SemVer (**2.71.1**); it does not change the core version.
+Built with static HTML / CSS / JS (no build step). Language and download information tracks the latest published core release (**v2.71.3**). The site's changelog uses an independent SemVer (**2.71.1**); it does not change the core version.
 
 > **Code it. Mix it. Taste it.**
 
@@ -17,8 +17,8 @@ Built with static HTML / CSS / JS (no build step). Language and download informa
 | --- | --- |
 | Live URL | https://aurorasauce.vercel.app |
 | Playground | https://aurorasauce.vercel.app/playground |
-| Core release tracked | `v2.71.0` (published 2026-12-31) |
-| Site changelog version | `2.71.1` (site-only; the core release remains `v2.71.0`) |
+| Core release tracked | `v2.71.3` (published 2027-01-01) |
+| Site changelog version | `2.71.1` (site-only; the core release remains `v2.71.3`) |
 | Stack | Static HTML / CSS / JavaScript (no build step) |
 | Hosting | Vercel (project `aurorasauce`, root `./`, clean URLs enabled) |
 | License | Apache License 2.0 ([LICENSE](LICENSE)) |
@@ -64,7 +64,7 @@ Open `http://localhost:8000/` and `http://localhost:8000/playground.html`, check
 
 | Repository | Role | Published / Latest |
 | --- | --- | --- |
-| [aurora-sauce/aurorasauce](https://github.com/aurora-sauce/aurorasauce) | Core runtimes (Go / Rust / Python), 179 examples, canonical docs | [v2.71.0](https://github.com/aurora-sauce/aurorasauce/releases/tag/v2.71.0) / [PyPI](https://pypi.org/project/aurora-sauce-language/) |
+| [aurora-sauce/aurorasauce](https://github.com/aurora-sauce/aurorasauce) | Core runtimes (Go / Rust / Python), 179 examples, canonical docs | [v2.71.3](https://github.com/aurora-sauce/aurorasauce/releases/tag/v2.71.3) / [PyPI](https://pypi.org/project/aurora-sauce-language/2.71.3/) |
 | [aurora-sauce/aurorasauce-site](https://github.com/aurora-sauce/aurorasauce-site) | Official site & playground (this repo) | [aurorasauce.vercel.app](https://aurorasauce.vercel.app/) |
 | [aurora-sauce/vscode-aurorasauce](https://github.com/aurora-sauce/vscode-aurorasauce) | VS Code extension (highlight, completion, diagnostics, formatting) | [Marketplace](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce) / [v0.1.4](https://github.com/aurora-sauce/vscode-aurorasauce/releases/tag/v0.1.4) |
 | [aurora-sauce/.github](https://github.com/aurora-sauce/.github) | Organization profile | [github.com/aurora-sauce](https://github.com/aurora-sauce) |
