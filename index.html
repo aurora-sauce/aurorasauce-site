@@ -45,7 +45,7 @@ try {
   <section class="hero">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>最新リリース v2.71.0 ・ 学習用言語</span>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>最新リリース v2.71.3 ・ 学習用言語</span>
         <h1>レシピのように書く。<br><span class="aurora-text">オーロラソース言語。</span></h1>
         <p class="hero-tagline aurora-text">Code it. Mix it. Taste it.</p>
         <p class="hero-lead">
@@ -95,8 +95,8 @@ try {
 
     <div class="stats-strip" aria-label="主な指標">
       <div class="stat-card">
-        <span class="stat-val">v2.71.0</span>
-        <span class="stat-lbl">最新リリース（2026-12-31）</span>
+        <span class="stat-val">v2.71.3</span>
+        <span class="stat-lbl">最新リリース（2027-01-01）</span>
       </div>
       <div class="stat-card">
         <span class="stat-val">2 × 4環境</span>
@@ -177,8 +177,8 @@ try {
       <div class="tab-panel" role="tabpanel" id="panel-bin" aria-labelledby="tab-bin">
         <h3>単体バイナリ（<code>asl-go</code> / <code>asl-rust</code>）— Python不要</h3>
         <p>
-          <a href="https://github.com/aurora-sauce/aurorasauce/releases/tag/v2.71.0">GitHubリリース v2.71.0</a>
-          からOS・アーキテクチャに合うファイルを取得して実行できます。どちらも全サブコマンド・<code>import</code>・組み込み全種を含み、検証用の <code>SHA256SUMS</code> も添付されています。
+          <a href="https://github.com/aurora-sauce/aurorasauce/releases/tag/v2.71.3">GitHubリリース v2.71.3</a>
+          のワンラインインストーラー（<code>install.sh</code> / <code>install.ps1</code>）または単体バイナリで導入できます。どちらも全サブコマンド（<code>self-update</code> 含む）・<code>import</code>・組み込み全種を含み、検証用の <code>SHA256SUMS</code> と Homebrew / Scoop マニフェスト（<code>asl.rb</code> / <code>asl-rust.rb</code> / <code>asl.json</code> / <code>asl-rust.json</code>、外部 Tap / Bucket は未公開）が添付されています。
         </p>
 
         <div class="table-card" style="margin-bottom:16px">
@@ -194,42 +194,48 @@ try {
               <tbody>
                 <tr>
                   <td class="nowrap">Linux x86_64</td>
-                  <td><code>asl-go-linux-amd64</code></td>
-                  <td><code>asl-rust-linux-amd64</code></td>
+                  <td><code>asl-go-linux-amd64</code>（32.4 MB）</td>
+                  <td><code>asl-rust-linux-amd64</code>（18.9 MB）</td>
                 </tr>
                 <tr>
                   <td class="nowrap">Linux ARM64</td>
-                  <td><code>asl-go-linux-arm64</code></td>
-                  <td><code>asl-rust-linux-arm64</code></td>
+                  <td><code>asl-go-linux-arm64</code>（29.6 MB）</td>
+                  <td><code>asl-rust-linux-arm64</code>（16.2 MB）</td>
                 </tr>
                 <tr>
                   <td class="nowrap">Windows x86_64</td>
-                  <td><code>asl-go-windows-amd64.exe</code></td>
-                  <td><code>asl-rust-windows-amd64.exe</code></td>
+                  <td><code>asl-go-windows-amd64.exe</code>（32.7 MB）</td>
+                  <td><code>asl-rust-windows-amd64.exe</code>（30.7 MB）</td>
                 </tr>
                 <tr>
                   <td class="nowrap">macOS Apple Silicon</td>
-                  <td><code>asl-go-darwin-arm64</code></td>
-                  <td><code>asl-rust-darwin-arm64</code></td>
+                  <td><code>asl-go-darwin-arm64</code>（29.9 MB）</td>
+                  <td><code>asl-rust-darwin-arm64</code>（15.7 MB）</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <pre class="copyable"><code># 例: Linux amd64 での確認と実行（必要に応じて chmod +x を実行）
+        <pre class="copyable"><code># ワンライン導入（macOS / Linux・SHA-256 検証付き、既定は Go 版）
+curl -fsSL https://raw.githubusercontent.com/aurora-sauce/aurorasauce/main/install.sh | sh
+
+# Windows PowerShell（-Runtime rust で Rust 版を選択可）
+irm https://raw.githubusercontent.com/aurora-sauce/aurorasauce/main/install.ps1 | iex
+
+# 更新確認 / 自己更新
+asl self-update --check
+
+# 手動配置の例: Linux amd64 での確認と実行
 chmod +x ./asl-go-linux-amd64
 ./asl-go-linux-amd64 --version
 ./asl-go-linux-amd64 run examples/hello.asl
-
-# Rust版も同じCLIです
-./asl-rust-linux-amd64 run examples/hello.asl
 
 # 添付の SHA256SUMS で整合性確認
 sha256sum -c --ignore-missing SHA256SUMS</code></pre>
 
         <div class="callout callout-warn">
-          <strong>既知の差異（v2.71.0）:</strong> <code>asl-rust</code> の <code>check</code> で <code>examples/</code> 全179件を一括確認するケースは Python版の約3.9倍かかります（起動・実行系は Python版の約0.02〜0.29倍）。
+          <strong>補足（v2.71.3）:</strong> <code>asl-rust</code> は PR #208 で制御フロー・呼び出し・文字列処理を高速化（<code>check_all</code> 12.56倍）しています。Python版との基準比較・既知の差異は <a href="https://github.com/aurora-sauce/aurorasauce/blob/v2.71.3/runtimes/rust/README.md">runtimes/rust/README.md</a> を参照してください。
         </div>
       </div>
 
@@ -331,6 +337,11 @@ asl lsp</code></pre>
               <td class="nowrap"><code>asl lsp</code></td>
               <td>言語サーバーを起動する</td>
               <td>標準入出力経由でエディタと連携</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><code>asl self-update [--check]</code></td>
+              <td>最新版の確認・SHA-256 検証付き自己更新を行う</td>
+              <td><code>--runtime go|rust</code> で切替可（PyPI版は確認と案内のみ）</td>
             </tr>
             <tr>
               <td class="nowrap"><code>asl --version</code> / <code>asl --help</code></td>
@@ -648,7 +659,7 @@ say sugarr;</code></pre>
             <tr>
               <td class="nowrap"><a href="https://github.com/aurora-sauce/aurorasauce"><code>aurora-sauce/aurorasauce</code></a></td>
               <td>処理系（Python / Go / Rust）、サンプル179件、言語ドキュメント正本</td>
-              <td><a href="https://github.com/aurora-sauce/aurorasauce/releases/tag/v2.71.0">v2.71.0</a> / <a href="https://pypi.org/project/aurora-sauce-language/">PyPI</a></td>
+              <td><a href="https://github.com/aurora-sauce/aurorasauce/releases/tag/v2.71.3">v2.71.3</a> / <a href="https://pypi.org/project/aurora-sauce-language/2.71.3/">PyPI</a></td>
             </tr>
             <tr>
               <td class="nowrap"><a href="https://github.com/aurora-sauce/aurorasauce-site"><code>aurora-sauce/aurorasauce-site</code></a></td>
@@ -683,7 +694,12 @@ say sugarr;</code></pre>
           </thead>
           <tbody>
             <tr>
-              <td class="nowrap"><span class="badge badge-ok">v2.71.0</span></td>
+              <td class="nowrap"><span class="badge badge-ok">v2.71.3</span></td>
+              <td class="nowrap">2027-01-01</td>
+              <td><code>install.sh</code> の macOS <code>/bin/sh</code> 互換修正（未波括弧変数 4 箇所）、3 OS インストーラー CI 検証強化、ワンライン導入・<code>asl self-update</code>・Homebrew/Scoop マニフェスト添付、<code>asl-rust</code> 高速化（<code>#208</code>〜<code>#213</code>）</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><code>v2.71.0</code></td>
               <td class="nowrap">2026-12-31</td>
               <td>Python不要の単体実行系 <code>asl-go</code> / <code>asl-rust</code> を追加し、ドキュメントを日本語正本へ統一</td>
             </tr>

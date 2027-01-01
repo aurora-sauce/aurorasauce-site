@@ -9,15 +9,16 @@ The Japanese [CHANGELOG.md](CHANGELOG.md) is canonical for the Aurora Sauce Lang
 | Version | Date | Highlights |
 | --- | --- | --- |
 | `2.71.1` | 2027-01-01 | Site-only patch: sync playground sample selection and reset output (core remains `v2.71.0`) |
-| `[Unreleased]` | — | Sync VS Code extension label to published `v0.1.4` (core remains `v2.71.0`) |
+| `[Unreleased]` | — | Sync core to published `v2.71.3` (installers, `asl self-update`, binary sizes, history) and VS Code extension to `v0.1.4` |
 | `2.71.0` | 2026-12-31 | Tracked core `v2.71.0` (`asl-go` / `asl-rust`), Japanese-canonical docs, images, CI, link checker |
 | `2.70.0` | 2026-12-29 | Initial standalone repository split from the core repository |
 
 ## [Unreleased]
 
 ### Changed
+- Updated core (`aurora-sauce/aurorasauce`) labels and links to published `v2.71.3` (PyPI `2.71.3`), adding exact binary sizes (decimal MB), one-line installers (`install.sh` / `install.ps1`), `asl self-update`, Homebrew/Scoop manifest attachment notes (external tap/bucket unpublished), and `v2.71.3` history (`#208`–`#213`) across `index.html`, `playground.html`, `README(.en).md`, and `docs/release-draft(.en).md`.
 - Updated the VS Code extension (`aurora-sauce/vscode-aurorasauce`) label and release links to published `v0.1.4` (`i-mabu.aurorasauce` / VSIX) in `index.html`, `README.md`, and `README.en.md`.
-- Kept core version labels at published `v2.71.0` (docs/version-label sync only; no site version bump).
+- Docs/version-label sync only; no site version bump from `2.71.1`.
 
 ## [2.71.1] - 2027-01-01
 

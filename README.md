@@ -5,7 +5,7 @@
 # 🍅 Aurora Sauce Language 公式サイト
 
 Aurora Sauce Language の公式サイトとブラウザ版プレイグラウンドです。
-ビルド不要の静的 HTML / CSS / JS で構成され、サイト上の言語情報・ダウンロード案内は本体リポジトリの最新公開リリース（現在は **v2.71.0**）に追随します。サイト変更履歴の SemVer は本体と独立して管理します（現在のサイト版 **2.71.1**）。
+ビルド不要の静的 HTML / CSS / JS で構成され、サイト上の言語情報・ダウンロード案内は本体リポジトリの最新公開リリース（現在は **v2.71.3**）に追随します。サイト変更履歴の SemVer は本体と独立して管理します（現在のサイト版 **2.71.1**）。
 
 > **Code it. Mix it. Taste it.**
 
@@ -17,8 +17,8 @@ Aurora Sauce Language の公式サイトとブラウザ版プレイグラウン�
 | --- | --- |
 | 公開先 | https://aurorasauce.vercel.app |
 | プレイグラウンド | https://aurorasauce.vercel.app/playground |
-| 追随する本体版 | `v2.71.0`（2026-12-31 公開） |
-| サイト変更履歴版 | `2.71.1`（サイト独自の版。導入対象の本体版は `v2.71.0`） |
+| 追随する本体版 | `v2.71.3`（2027-01-01 公開） |
+| サイト変更履歴版 | `2.71.1`（サイト独自の版。導入対象の本体版は `v2.71.3`） |
 | 技術構成 | 静的 HTML / CSS / JavaScript（ビルド不要） |
 | ホスティング | Vercel（プロジェクト `aurorasauce`、ルート `./`、クリーンURL有効） |
 | ライセンス | Apache License 2.0（[LICENSE](LICENSE)） |
@@ -64,7 +64,7 @@ Aurora Sauce Language の公式サイトとブラウザ版プレイグラウン�
 
 | リポジトリ | 役割 | 公開先・最新版 |
 | --- | --- | --- |
-| [aurora-sauce/aurorasauce](https://github.com/aurora-sauce/aurorasauce) | 処理系（Go / Rust / Python）、サンプル179件、言語ドキュメント正本 | [v2.71.0](https://github.com/aurora-sauce/aurorasauce/releases/tag/v2.71.0) / [PyPI](https://pypi.org/project/aurora-sauce-language/) |
+| [aurora-sauce/aurorasauce](https://github.com/aurora-sauce/aurorasauce) | 処理系（Go / Rust / Python）、サンプル179件、言語ドキュメント正本 | [v2.71.3](https://github.com/aurora-sauce/aurorasauce/releases/tag/v2.71.3) / [PyPI](https://pypi.org/project/aurora-sauce-language/2.71.3/) |
 | [aurora-sauce/aurorasauce-site](https://github.com/aurora-sauce/aurorasauce-site) | 公式サイト・プレイグラウンド（本リポジトリ） | [aurorasauce.vercel.app](https://aurorasauce.vercel.app/) |
 | [aurora-sauce/vscode-aurorasauce](https://github.com/aurora-sauce/vscode-aurorasauce) | VS Code 拡張（ハイライト・補完・診断・整形） | [Marketplace](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce) / [v0.1.4](https://github.com/aurora-sauce/vscode-aurorasauce/releases/tag/v0.1.4) |
 | [aurora-sauce/.github](https://github.com/aurora-sauce/.github) | 組織プロフィール | [github.com/aurora-sauce](https://github.com/aurora-sauce) |

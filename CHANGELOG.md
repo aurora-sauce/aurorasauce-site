@@ -9,7 +9,7 @@ Aurora Sauce Language 公式サイトの主な変更を記録します。形式�
 | 版 | 日付 | 主なハイライト |
 | --- | --- | --- |
 | `2.71.1` | 2027-01-01 | サイト独自のパッチ版。プレイグラウンドのサンプル選択・リセット出力を同期（本体は引き続き v2.71.0） |
-| `[Unreleased]` | — | VS Code 拡張の公開済み版表記を `v0.1.4` へ同期（本体は引き続き `v2.71.0`） |
+| `[Unreleased]` | — | 本体表記を `v2.71.3`（インストーラー・`asl self-update`・実測サイズ・更新履歴）、VS Code 拡張表記を `v0.1.4` へ同期 |
 | `2.71.0` | 2026-12-31 | 本体 v2.71.0（`asl-go` / `asl-rust`）追随、日本語正本化、画像・CI・リンク検査の整備 |
 | `2.70.0` | 2026-12-29 | 本体リポジトリから独立した公式サイトリポジトリとして初期公開 |
 
@@ -17,8 +17,9 @@ Aurora Sauce Language 公式サイトの主な変更を記録します。形式�
 
 ### 変更
 
+- 本体（`aurora-sauce/aurorasauce`）の案内版・リンクを、公開済みの `v2.71.3`（PyPI `2.71.3`）へ更新し、実測バイナリサイズ（decimal MB）、ワンラインインストーラー（`install.sh` / `install.ps1`）、`asl self-update` CLI、Homebrew / Scoop マニフェスト添付注記（外部 Tap / Bucket は未公開）、`v2.71.3` 更新履歴（`#208`〜`#213`）を反映（`index.html`・`playground.html`・`README.md`・`README.en.md`・`docs/release-draft.md`・`docs/release-draft.en.md`）
 - VS Code 拡張（`aurora-sauce/vscode-aurorasauce`）の案内版とリリースリンクを、公開済みの `v0.1.4`（Marketplace `i-mabu.aurorasauce` / VSIX）へ更新（`index.html`・`README.md`・`README.en.md`）
-- 本体の案内版は引き続き公開済みの `v2.71.0` を維持（ドキュメント同期のみのためサイト版の繰り上げは未実施）
+- ドキュメント・静的サイト表記の同期のみのため、サイト独自版（`2.71.1`）の繰り上げは未実施
 
 ## [2.71.1] - 2027-01-01
 
