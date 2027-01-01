@@ -1,47 +1,78 @@
 ![aurorasauce banner: a bowl of sauce with aurora-colored steam and tomatoes](assets/aurorasauce-banner.jpg)
 
-# 🍅 Aurora Sauce Language official site
+[日本語](README.md) | [English](README.en.md)
+
+# 🍅 Aurora Sauce Language Official Site
+
+The official site and browser playground for [Aurora Sauce Language](https://github.com/aurora-sauce/aurorasauce).
+Built with static HTML / CSS / JS (no build step). The displayed version tracks the latest core release (**v2.71.0**).
+
+> **Code it. Mix it. Taste it.**
 
 ![aurorasauce illustration: aurora-colored pot with geometric shapes](assets/aurorasauce-docs.jpg)
 
-[日本語](README.md) | [English](README.en.md)
+## 📋 Overview
 
-The official site and playground for [Aurora Sauce Language](https://github.com/aurora-sauce/aurorasauce), published at https://aurorasauce.vercel.app.
+| Item | Details |
+| --- | --- |
+| Live URL | https://aurorasauce.vercel.app |
+| Playground | https://aurorasauce.vercel.app/playground |
+| Core release tracked | `v2.71.0` (published 2026-12-31) |
+| Stack | Static HTML / CSS / JavaScript (no build step) |
+| Hosting | Vercel (project `aurorasauce`, root `./`, clean URLs enabled) |
+| License | Apache License 2.0 ([LICENSE](LICENSE)) |
+| Canonical language | Japanese (`.en.md` files are English summaries) |
 
-Static HTML/CSS/JS with no build step. The language documentation in the
-core repository is the source of truth; this site is the entrance and summary.
-The version shown on the site follows the core release version.
+## 🗂️ Repository Layout
 
-## 🖥️ Local preview
+| Path | Role |
+| --- | --- |
+| `index.html` | Landing page (features, install tabs, CLI table, syntax, samples, troubleshooting, history) |
+| `playground.html` | Browser playground (two-column workspace, 6 samples, built-in reference) |
+| `styles.css` | Shared design system for both pages (dark / light themes) |
+| `site.js` | Shared UI helpers (theme switcher, install tabs, copy buttons, scroll reveal) |
+| `playground.js` | In-browser mini runtime (core syntax + 29 built-ins, no network transmission) |
+| `test/playground.test.js` | Automated checks for the playground runtime and static asset references |
+| `scripts/check_links.py` | Relative link checker for Markdown and HTML files |
+| `assets/` | Banner, flow diagram, and documentation illustrations |
+| `og-image.png` | Open Graph preview image |
+| `robots.txt` / `sitemap.xml` | Crawler directives and sitemap |
+| `vercel.json` | Vercel clean URL configuration |
 
-```bash
-python3 -m http.server 8000 --directory .
-```
+## 🧭 Local Preview & Verification
 
-Then open http://localhost:8000/ and check both `index.html` and
-`playground.html`, including a smartphone-width view.
+| Purpose | Command |
+| --- | --- |
+| Local preview server | `python3 -m http.server 8000 --directory .` |
+| JS syntax check | `for f in *.js; do node --check "$f"; done` |
+| Playground tests | `node --test test/playground.test.js` |
+| Relative link check | `python3 scripts/check_links.py` |
 
-## 🧪 Tests
+Open `http://localhost:8000/` and `http://localhost:8000/playground.html`, checking both desktop and mobile viewports. CI runs the same checks in the required `check` job on every push and pull request.
 
-```bash
-for f in *.js; do node --check "$f"; done
-node test/playground.test.js
-```
+## 🚀 Deployment & Issue Reporting
 
-CI runs the same checks on every push and pull request.
+| Category | Destination |
+| --- | --- |
+| Production deploy | Automatic Vercel deploy from `./` on merge to `main` |
+| Site bugs / proposals | [aurora-sauce/aurorasauce-site Issues](https://github.com/aurora-sauce/aurorasauce-site/issues) |
+| Language / runtime bugs | [aurora-sauce/aurorasauce Issues](https://github.com/aurora-sauce/aurorasauce/issues) |
+| Security reports | GitHub private vulnerability reporting (see [SECURITY.en.md](SECURITY.en.md)) |
 
-## 🚀 Deployment
+## 🌐 Related Repositories
 
-Deployed on Vercel (project `aurorasauce`, root directory `./`).
-Merging to `main` triggers a production deployment automatically.
-
-## 🐛 Reporting problems
-
-Open an issue in this repository for site problems. Language bugs
-belong in the [core repository](https://github.com/aurora-sauce/aurorasauce/issues).
+| Repository | Role | Published / Latest |
+| --- | --- | --- |
+| [aurora-sauce/aurorasauce](https://github.com/aurora-sauce/aurorasauce) | Core runtimes (Go / Rust / Python), 179 examples, canonical docs | [v2.71.0](https://github.com/aurora-sauce/aurorasauce/releases/tag/v2.71.0) / [PyPI](https://pypi.org/project/aurora-sauce-language/) |
+| [aurora-sauce/aurorasauce-site](https://github.com/aurora-sauce/aurorasauce-site) | Official site & playground (this repo) | [aurorasauce.vercel.app](https://aurorasauce.vercel.app/) |
+| [aurora-sauce/vscode-aurorasauce](https://github.com/aurora-sauce/vscode-aurorasauce) | VS Code extension (highlight, completion, diagnostics, formatting) | [Marketplace](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce) / [v0.1.3](https://github.com/aurora-sauce/vscode-aurorasauce/releases/tag/v0.1.3) |
+| [aurora-sauce/.github](https://github.com/aurora-sauce/.github) | Organization profile | [github.com/aurora-sauce](https://github.com/aurora-sauce) |
 
 ## 📚 Documentation
 
-- [Contributing](CONTRIBUTING.en.md) / [Security](SECURITY.en.md)
-- [Changelog](CHANGELOG.en.md)
-- [Release preparation draft](docs/release-draft.en.md)
+| Japanese (canonical) | English | Description |
+| --- | --- | --- |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | [CONTRIBUTING.en.md](CONTRIBUTING.en.md) | Contribution guide, conventions, and checks |
+| [SECURITY.md](SECURITY.md) | [SECURITY.en.md](SECURITY.en.md) | Security policy and reporting |
+| [CHANGELOG.md](CHANGELOG.md) | [CHANGELOG.en.md](CHANGELOG.en.md) | Site changelog |
+| [docs/release-draft.md](docs/release-draft.md) | [docs/release-draft.en.md](docs/release-draft.en.md) | Release preparation draft and checklist |
