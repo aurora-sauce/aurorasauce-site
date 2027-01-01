@@ -33,6 +33,8 @@ jobs:
         run: |
           test -f index.html
           test -f playground.html
+          test -f styles.css
+          test -f site.js
           test -f og-image.png
           test -f README.md
           test -f README.en.md

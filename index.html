@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aurora Sauce Language 公式サイト</title>
-<meta name="description" content="オーロラソースをテーマにした、料理レシピ風に書ける学習用の小さなプログラミング言語。材料を加えて、かき混ぜて、味見するようにプログラムを書けます。">
+<meta name="description" content="オーロラソースをテーマにした、料理レシピ風に書ける学習用の小さなプログラミング言語。単体バイナリ（asl-go / asl-rust）やPyPI、ブラウザのプレイグラウンドで気軽に試せます。">
 <link rel="canonical" href="https://aurorasauce.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aurora Sauce Language 公式サイト">
@@ -13,500 +13,758 @@
 <meta property="og:image" content="https://aurorasauce.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://aurorasauce.vercel.app/og-image.png">
-<style>
-:root{
-  --bg:#071018; --bg2:#0d1b2e; --card:#122539; --text:#eef7f2; --muted:#a9c4bd;
-  --accent:#ffb59e; --accent2:#7bf1c0; --border:#23415c; --code:#050d14; --code-text:#c8ffe2;
-}
-html[data-theme="light"]{
-  --bg:#fff8f1; --bg2:#eaf7f0; --card:#ffffff; --text:#26333a; --muted:#5f7268;
-  --accent:#d96c4f; --accent2:#0e8a68; --border:#f0d9c8; --code:#14231f; --code-text:#c8ffe2;
-}
-*{box-sizing:border-box}
-html{scroll-padding-top:76px}
-body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);line-height:1.8}
-a{color:var(--accent);overflow-wrap:anywhere}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:10}
-nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0}
-nav .brand{font-weight:700;margin-right:auto}
-nav a{text-decoration:none;color:var(--text);font-size:.95rem}
-.nav-links{display:contents}
-button#theme{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.9rem}
-.hero{text-align:center;padding:48px 0 40px;position:relative;overflow:hidden}
-.hero-art{width:min(680px,100%);height:auto;display:block;margin:0 auto 8px}
-h1{font-size:clamp(1.9rem,6vw,3rem);margin:.2em 0;line-height:1.3}
-.tagline{color:var(--accent2);font-size:1.15rem;letter-spacing:.08em}
-.lead{color:var(--muted);max-width:640px;margin:16px auto}
-.cta{display:inline-block;margin:8px 6px;padding:12px 26px;border-radius:999px;background:linear-gradient(90deg,#ffb59e,#ffd9a0);color:#3a1c10;font-weight:700;text-decoration:none}
-html[data-theme="light"] .cta{color:#3a1c10}
-.cta.sub{background:transparent;color:var(--text);border:1px solid var(--border)}
-html[data-theme="light"] .cta.sub{color:var(--text)}
-section{padding:36px 0}
-h2{font-size:1.6rem;border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#39e6a3,#7c6cff,#ff9e7d) 1;padding-bottom:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px}
-.card h3{margin-top:0}
-pre{background:var(--code);color:var(--code-text);border-radius:12px;padding:16px;overflow-x:auto;line-height:1.6}
-code{font-family:"SFMono-Regular",Consolas,"Noto Sans Mono",monospace;font-size:.92em}
-p code,li code,td code{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
-td code{background:none;border:none;padding:0}
-pre code{background:none;border:none;padding:0}
-ol.steps li{margin-bottom:14px}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
-th,td{border:1px solid var(--border);padding:10px 14px;text-align:left;vertical-align:top}
-th{background:var(--bg2)}
-footer{border-top:1px solid var(--border);padding:32px 0 48px;color:var(--muted);font-size:.92rem}
-.facts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px auto 4px;max-width:760px}
-.facts span{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:4px 14px;font-size:.9rem}
-.hero-code{max-width:560px;margin:22px auto 0;text-align:left}
-.hero-code pre{margin:0}
-.err{background:var(--code);color:#ffb59e;border-radius:12px;padding:14px 16px;overflow-x:auto;line-height:1.6;font-family:"SFMono-Regular",Consolas,"Noto Sans Mono",monospace;font-size:.92em;white-space:pre-wrap;word-break:break-word}
-.table-wrap{overflow-x:auto;border-radius:12px}
-.table-wrap table{min-width:520px}
-
-/* 🌌 ここからモーション（オーロラとソースの動き） */
-html{scroll-behavior:smooth}
-::selection{background:#39e6a3;color:#06281c}
-a{transition:color .25s ease}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:6px}
-/* 🎨 テーマ切替のクロスフェード（初回表示では動かさない） */
-html.theme-anim body,html.theme-anim header,html.theme-anim .card,html.theme-anim .facts span,
-html.theme-anim button#theme,html.theme-anim th,html.theme-anim table,html.theme-anim p code,
-html.theme-anim li code,html.theme-anim .cta.sub,html.theme-anim nav a,html.theme-anim footer{
-  transition:background-color .5s ease,color .5s ease,border-color .5s ease,box-shadow .35s ease,transform .35s ease}
-header{transition:box-shadow .3s ease}
-header.scrolled{box-shadow:0 6px 24px rgba(2,20,28,.28)}
-/* 🧭 ナビゲーションの下線がオーロラ色に伸びる */
-nav a{background-image:linear-gradient(90deg,#39e6a3,#4fc3ff,#9a6bff);background-repeat:no-repeat;background-position:0 100%;background-size:0% 2px;padding-bottom:2px;transition:background-size .35s ease,color .25s ease}
-nav a:hover{background-size:100% 2px;color:var(--accent2)}
-button#theme{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-button#theme:hover{transform:translateY(-1px);border-color:var(--accent2);box-shadow:0 4px 14px rgba(57,230,163,.25)}
-button#theme:active{transform:scale(.96)}
-button#theme.pop{animation:pop .45s ease}
-@keyframes pop{40%{transform:scale(1.12) rotate(-2deg)}}
-/* 🌠 ヒーローの登場（下から順に浮かび上がる） */
-.hero>*{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}
-.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}
-.hero>*:nth-child(4){animation-delay:.24s}.hero>*:nth-child(5){animation-delay:.32s}
-.hero>*:nth-child(6){animation-delay:.4s}.hero>*:nth-child(7){animation-delay:.48s}
-.hero>*:nth-child(8){animation-delay:.56s}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero-art{animation:rise .9s cubic-bezier(.2,.7,.3,1) both,floaty 9s 1s ease-in-out infinite alternate}
-@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-5px)}}
-/* 🌌 オーロラの帯が帯ごとに違う速さでゆらめく */
-.band{transform-box:fill-box;transform-origin:center}
-.band.b1{animation:sway1 11s ease-in-out infinite alternate}
-.band.b2{animation:sway2 8s ease-in-out infinite alternate}
-.band.b3{animation:sway3 6.5s ease-in-out infinite alternate}
-@keyframes sway1{from{transform:translate(-10px,5px) rotate(-.7deg);opacity:.42;stroke-width:30}to{transform:translate(12px,-6px) rotate(.7deg);opacity:.62;stroke-width:40}}
-@keyframes sway2{from{transform:translate(9px,-4px);opacity:.65;stroke-width:15}to{transform:translate(-11px,6px);opacity:.92;stroke-width:21}}
-@keyframes sway3{from{transform:translate(-7px,3px);opacity:.7}to{transform:translate(8px,-5px);opacity:1}}
-/* 🎨 オーロラの色が緑から青、紫へ移ろう */
-.gs1{animation:hue1 13s ease-in-out infinite alternate}
-.gs2{animation:hue2 13s ease-in-out infinite alternate}
-.gs3{animation:hue3 13s ease-in-out infinite alternate}
-@keyframes hue1{from{stop-color:#39e6a3}to{stop-color:#2ee6c8}}
-@keyframes hue2{from{stop-color:#4fc3ff}to{stop-color:#6f8dff}}
-@keyframes hue3{from{stop-color:#9a6bff}to{stop-color:#c86bff}}
-/* ✨ 星が瞬く */
-.star{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite alternate}
-.star:nth-child(2){animation-delay:.7s}.star:nth-child(3){animation-delay:1.3s}
-.star:nth-child(4){animation-delay:.4s}.star:nth-child(5){animation-delay:1.8s}
-@keyframes twinkle{from{opacity:.35;transform:scale(.75)}to{opacity:1;transform:scale(1.2)}}
-/* 🍮 ソースのとろみが揺れ、しずくが伸び縮みする */
-.sauce-blob{transform-box:fill-box;transform-origin:50% 100%;animation:wobble 5.5s ease-in-out infinite alternate}
-@keyframes wobble{from{transform:scale(1,1)}to{transform:scale(1.016,.955)}}
-.drip{transform-box:fill-box;transform-origin:50% 0}
-.drip.d1{animation:drip 4.6s ease-in-out infinite alternate}
-.drip.d2{animation:drip 5.9s .9s ease-in-out infinite alternate}
-@keyframes drip{from{transform:scaleY(.92)}to{transform:scaleY(1.24)}}
-.garnish{animation:bob 4.2s ease-in-out infinite alternate}
-.garnish.g2{animation-delay:1.1s}.garnish.g3{animation-delay:2s}
-@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3.5px)}}
-/* 🌈 見出しとタグラインをオーロラ色が流れる */
-.tagline{background-image:linear-gradient(90deg,#39e6a3,#4fc3ff,#9a6bff,#39e6a3);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s linear infinite}
-html[data-theme="light"] .tagline{background-image:linear-gradient(90deg,#0e8a68,#1d7fc4,#7a4fd0,#0e8a68)}
-@keyframes flow{to{background-position:200% 0}}
-h2{border-bottom:none;background-image:linear-gradient(90deg,#39e6a3,#4fc3ff,#9a6bff,#ff9e7d,#39e6a3);background-repeat:repeat-x;background-position:0 100%;background-size:200% 3px;animation:flow-line 11s linear infinite}
-@keyframes flow-line{to{background-position:200% 100%}}
-/* 🃏 カードとボタンが浮き上がり、縁が光る */
-.card{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
-.cta{transition:transform .3s ease,box-shadow .3s ease,background-position .5s ease,border-color .3s ease,color .3s ease;background-size:180% 100%}
-.cta:not(.sub){background-image:linear-gradient(90deg,#ffb59e,#ffd9a0,#ffb59e)}
-.cta:hover{background-position:100% 0}
-.cta:active{transform:scale(.97)}
-.facts span{transition:transform .3s ease,border-color .3s ease}
-pre{transition:box-shadow .35s ease}
-@media (hover:hover){
-  .card:hover{transform:translateY(-5px);border-color:var(--accent2);box-shadow:0 14px 30px rgba(2,24,32,.32),0 0 0 1px rgba(57,230,163,.25),0 6px 22px rgba(79,195,255,.18)}
-  .cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,158,125,.35)}
-  .cta.sub:hover{border-color:var(--accent2);box-shadow:0 8px 20px rgba(57,230,163,.2)}
-  .facts span:hover{transform:translateY(-2px);border-color:var(--accent2)}
-  pre:hover{box-shadow:0 8px 26px rgba(57,230,163,.14)}
-  tbody tr{transition:background-color .25s ease}
-  tbody tr:hover{background:color-mix(in srgb,var(--accent2) 8%,transparent)}
-}
-/* 📜 スクロールで節とカードが浮かび上がる */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
-.reveal.in{opacity:1;transform:none}
-.reveal .card{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease,box-shadow .35s ease,border-color .35s ease;transition-delay:calc(var(--i,0)*80ms),calc(var(--i,0)*80ms),0s,0s}
-.reveal.in .card{opacity:1;transform:none}
-.reveal.in .card:hover{transform:translateY(-5px)}
-.reveal.settled .card{transition-delay:0s}
-/* 📋 コードのコピーボタン */
-.code-wrap{position:relative;margin:1em 0}
-.code-wrap pre{margin:0;padding-top:38px}
-.hero-code .code-wrap{margin:0}
-ol.steps .code-wrap{margin:.5em 0}
-.copy-btn{position:absolute;top:8px;right:8px;background:rgba(18,37,57,.85);color:#c8ffe2;border:1px solid #23415c;border-radius:999px;padding:3px 12px;font:inherit;font-size:.8rem;line-height:1.6;cursor:pointer;opacity:.55;transition:opacity .25s ease,transform .25s ease,border-color .25s ease}
-.code-wrap:hover .copy-btn,.copy-btn:focus-visible{opacity:1}
-.copy-btn:hover{border-color:#39e6a3;transform:translateY(-1px)}
-.copy-btn:active{transform:scale(.95)}
-.copy-btn.done{border-color:#39e6a3;color:#7bf1c0;animation:pop .45s ease}
-@media (hover:none){.copy-btn{opacity:.85}}
-@media (max-width:640px){
-  html{scroll-padding-top:118px}
-  body{line-height:1.75}
-  .wrap{padding:0 16px}
-  nav{gap:4px 12px;padding:10px 0 6px}
-  nav .brand{font-size:.98rem}
-  button#theme{min-height:40px;padding:6px 14px;order:2}
-  .nav-links{display:flex;order:3;flex-basis:100%;gap:2px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .nav-links::-webkit-scrollbar{display:none}
-  .nav-links a{flex:0 0 auto;padding:9px 10px;border-radius:999px;background:var(--card);border:1px solid var(--border);font-size:.9rem;line-height:1.3}
-  .hero{padding:28px 0 32px}
-  .hero-art{margin-bottom:0}
-  h1{font-size:1.85rem}
-  .tagline{font-size:1rem}
-  .lead{text-align:left;margin:14px auto}
-  .facts{gap:6px}
-  .facts span{padding:3px 11px;font-size:.85rem}
-  .cta{width:calc(50% - 10px);margin:8px 3px;padding:12px 6px;text-align:center}
-  section{padding:28px 0}
-  h2{font-size:1.42rem;line-height:1.45}
-  h3{line-height:1.5}
-  .grid{gap:12px}
-  .card{padding:16px}
-  .card p{margin-bottom:0}
-  pre{padding:12px 14px;font-size:.86rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-  .err{padding:12px 14px;font-size:.86rem}
-  ol.steps,section ul{padding-left:1.35em}
-  .table-wrap{overflow:visible}
-  .table-wrap table{min-width:0;table-layout:fixed}
-  th,td{padding:8px 10px;font-size:.92rem;line-height:1.6;overflow-wrap:anywhere}
-  th:first-child,td:first-child{width:44%}
-  footer{padding:26px 0 40px}
-}
-@media (max-width:380px){
-  nav .brand{font-size:.88rem}
-  button#theme{padding:6px 10px;font-size:.85rem}
-  h1{font-size:1.65rem}
-}
-
-/* 🛑 動きを減らす設定ではアニメーションを止める */
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .reveal,.reveal .card{opacity:1!important;transform:none!important}
-}
-</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>">
+<script>
+try {
+  var t = localStorage.getItem("asl-site-theme");
+  if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header><div class="wrap"><nav>
-  <span class="brand">🍅 Aurora Sauce Language</span>
-  <span class="nav-links">
-    <a href="#about">概要</a><a href="#install">導入</a><a href="#write">構文</a>
-    <a href="playground.html">プレイグラウンド</a><a href="#samples">サンプル</a><a href="#builtins">組み込み</a>
-    <a href="#trouble">つまずき</a><a href="#history">更新履歴</a>
-    <a href="https://github.com/aurora-sauce/aurorasauce">GitHub</a>
-  </span>
-  <button id="theme" type="button" aria-label="テーマ切替">☀️ 明るく</button>
-</nav></div></header>
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">🍅</span>Aurora Sauce Language</a>
+      <div class="nav-links">
+        <a href="#features">特徴</a>
+        <a href="#install">導入</a>
+        <a href="#syntax">構文</a>
+        <a href="#samples">サンプル</a>
+        <a href="#trouble">つまずき</a>
+        <a href="playground.html" class="nav-cta">プレイグラウンド</a>
+        <a href="https://github.com/aurora-sauce/aurorasauce">GitHub</a>
+      </div>
+      <button id="theme" class="theme-btn" type="button" aria-label="テーマ切替" aria-pressed="false">☀️ ライト</button>
+    </nav>
+  </div>
+</header>
 
 <main class="wrap">
-  <div class="hero">
-    <svg class="hero-art" viewBox="0 0 680 300" role="img" aria-label="オーロラの光の帯が皿の上のソースにかかるイラスト">
-      <defs>
-        <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="1">
-          <stop class="gs1" offset="0" stop-color="#39e6a3"/><stop class="gs2" offset=".5" stop-color="#4fc3ff"/><stop class="gs3" offset="1" stop-color="#9a6bff"/>
-        </linearGradient>
-        <linearGradient id="sauce" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ff9e7d"/>
-        </linearGradient>
-      </defs>
-      <g fill="none" stroke-linecap="round">
-        <path class="band b1" d="M20 150 C150 40 260 190 400 80 S610 30 665 110" stroke="url(#aurora)" stroke-width="34" opacity=".55"/>
-        <path class="band b2" d="M10 180 C160 80 300 220 450 110 S620 70 670 140" stroke="url(#aurora)" stroke-width="18" opacity=".8"/>
-        <path class="band b3" d="M60 120 C200 30 330 150 480 60" stroke="#7bf1c0" stroke-width="7" opacity=".9"/>
-      </g>
-      <g fill="#dffcf0"><circle class="star" cx="90" cy="46" r="3"/><circle class="star" cx="210" cy="30" r="2.4"/><circle class="star" cx="520" cy="40" r="3"/><circle class="star" cx="610" cy="70" r="2.2"/><circle class="star" cx="360" cy="26" r="2"/></g>
-      <ellipse cx="340" cy="248" rx="190" ry="34" fill="#f4fbff"/>
-      <ellipse cx="340" cy="242" rx="150" ry="25" fill="#dceef7"/>
-      <path class="sauce-blob" d="M225 240 q30-26 66-12 q34-20 66-4 q38-16 66 2 q34-8 52 14 q-40 20-125 20 q-85 0-125-20z" fill="url(#sauce)"/>
-      <path class="drip d1" d="M300 232 q6 26-4 34 q-12-8-6-34z" fill="#ffb59e"/><path class="drip d2" d="M392 230 q8 24-2 34 q-13-9-7-34z" fill="#ffb59e"/>
-      <circle class="garnish g1" cx="290" cy="228" r="7" fill="#39e6a3" opacity=".85"/><circle class="garnish g2" cx="355" cy="222" r="6" fill="#9a6bff" opacity=".8"/><circle class="garnish g3" cx="415" cy="230" r="5" fill="#4fc3ff" opacity=".85"/>
-    </svg>
-    <h1>Aurora Sauce Language</h1>
-    <p class="tagline">Code it. Mix it. Taste it.</p>
-    <p class="lead">オーロラソースをテーマにした、料理レシピ風に書ける学習用の小さなプログラミング言語です。<code>add</code> で材料を加え、<code>recipe</code> で手順をまとめ、<code>serve</code> で出来上がりを渡す。材料を加えて、かき混ぜて、味見するようにプログラムを書けます。</p>
-    <div class="facts">
-      <span>拡張子 <code>.asl</code></span><span>現在の版 v2.71.0</span>
-      <span>Python 3.11 以上</span><span>実行時依存なし</span>
-      <span>サンプル179件</span><span>Apache License 2.0</span>
-    </div>
-    <a class="cta" href="playground.html">ブラウザで試す</a>
-    <a class="cta sub" href="#install">はじめる</a>
-    <a class="cta sub" href="https://github.com/aurora-sauce/aurorasauce">GitHubで見る</a>
-    <div class="hero-code">
-<pre><code># 最初のプログラム（examples/hello.asl）
-say "Hello, Aurora!";
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>最新リリース v2.71.0 ・ 学習用言語</span>
+        <h1>レシピのように書く。<br><span class="aurora-text">オーロラソース言語。</span></h1>
+        <p class="hero-tagline aurora-text">Code it. Mix it. Taste it.</p>
+        <p class="hero-lead">
+          <code>add</code> で材料を加え、<code>recipe</code> で手順をまとめ、<code>serve</code> で出来上がりを渡す。
+          日本語のエラーと「もしかして」候補で、プログラミングの考え方を小さく楽しく試せる言語です。
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="playground.html">▶ ブラウザで試す</a>
+          <a class="btn btn-sub" href="#install">導入する</a>
+          <a class="btn btn-sub" href="https://github.com/aurora-sauce/aurorasauce">GitHub</a>
+        </div>
+        <p class="hero-note">
+          Python不要の単体バイナリ（<code>asl-go</code> / <code>asl-rust</code>）・PyPI（Python 3.11+）・VS Code拡張に対応。
+        </p>
+      </div>
 
-# 材料を加えて、レシピにまとめる
-add flour = 200;
-add eggs = 2;
+      <div class="code-card" aria-label="Aurora Sauce Language のコード例">
+        <div class="code-bar">
+          <span class="code-title">
+            <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            pancake.asl
+          </span>
+          <button class="copy-btn" type="button" data-copy-target="hero-sample">コピー</button>
+        </div>
+        <pre id="hero-sample"><code><span class="tok-com"># 材料を加えて、レシピにまとめる</span>
+<span class="tok-kw">add</span> flour = <span class="tok-num">200</span>;
+<span class="tok-kw">add</span> eggs = <span class="tok-num">2</span>;
 
-recipe pancake(flour, eggs) {
-  serve flour + eggs * 50;
+<span class="tok-kw">recipe</span> <span class="tok-fn">pancake</span>(flour, eggs) {
+  <span class="tok-kw">add</span> total = flour + eggs * <span class="tok-num">50</span>;
+  <span class="tok-kw">if</span> total &gt; <span class="tok-num">250</span> {
+    <span class="tok-kw">say</span> <span class="tok-str">"生地たっぷり！"</span>;
+  }
+  <span class="tok-kw">repeat</span> <span class="tok-num">3</span> {
+    <span class="tok-kw">say</span> <span class="tok-str">"かき混ぜる"</span>;
+  }
+  <span class="tok-kw">serve</span> total;
 }
 
-say pancake(flour, eggs);</code></pre>
+<span class="tok-kw">say</span> <span class="tok-fn">pancake</span>(flour, eggs);</code></pre>
+        <div class="code-foot">
+          <span>拡張子 <code>.asl</code> ・ 最後の出力: <code>300</code></span>
+          <a href="playground.html">このまま実行する →</a>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <section id="about">
-    <h2>📖 概要</h2>
-    <div class="grid">
-      <div class="card"><h3>🍳 レシピ風の書き方</h3><p><code>add</code> で材料（変数）を加え、<code>recipe</code> で手順をまとめ、<code>serve</code> で出来上がりを渡します。</p></div>
-      <div class="card"><h3>💬 日本語のエラー</h3><p>エラーは行番号付きの日本語で表示され、名前を間違えたときは「もしかして」候補も添えられます。</p></div>
-      <div class="card"><h3>🧪 対話モード</h3><p><code>asl repl</code> で1行ずつ実行できます。<code>:help</code> で使い方を表示し、<code>:quit</code> で終了します。</p></div>
-      <div class="card"><h3>📦 豊富な組み込み</h3><p>文字列、数値と割合、日付と時刻、ファイルとパス、リストと辞書、統計、乱数、正規表現、ハッシュと符号化、JSON・CSVなどのデータ形式まで、分野ごとに組み込みレシピが用意されています。</p></div>
+    <div class="stats-strip" aria-label="主な指標">
+      <div class="stat-card">
+        <span class="stat-val">v2.71.0</span>
+        <span class="stat-lbl">最新リリース（2026-12-31）</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val">2 × 4環境</span>
+        <span class="stat-lbl">Go / Rust 単体バイナリ</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val">1,979種</span>
+        <span class="stat-lbl">組み込みレシピ</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val">179件</span>
+        <span class="stat-lbl">同梱サンプル（<code>examples/</code>）</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val">Apache 2.0</span>
+        <span class="stat-lbl">オープンソース（学習用）</span>
+      </div>
     </div>
-    <p>現在の版は <strong>v2.71.0</strong> です。Python不要の単体バイナリ（<code>asl-go</code> / <code>asl-rust</code>）をGitHubリリースから入手でき、Python版はPyPIから導入できます。Python版は Python 3.11 以上で、実行時の依存はありません。まだ開発中（pre-alpha）で、言語仕様と実装は変わることがあります。汎用の実務言語ではなく、プログラミングの考え方を小さく試すための学習用言語です。</p>
+
+    <figure class="banner-strip" style="margin-bottom:0">
+      <img src="assets/aurorasauce-banner.jpg" width="1600" height="533" alt="オーロラ色の湯気が立つソースの器とトマトのイラスト">
+      <figcaption class="banner-caption">
+        <span><strong>初期開発段階（pre-alpha）</strong> — 言語仕様と実装は今後も変わることがあります。</span>
+        <span>正本ドキュメント: <a href="https://github.com/aurora-sauce/aurorasauce/blob/main/README.md" style="color:#8ef5be">aurora-sauce/aurorasauce</a></span>
+      </figcaption>
+    </figure>
   </section>
 
-  <section id="install">
-    <h2>🚀 導入手順</h2>
-    <ol class="steps">
-      <li>Python 3.11 以上を用意します。</li>
-      <li>PyPIからインストールします（使うだけならこれで十分です）。
-<pre><code>python -m pip install aurora-sauce-language
-asl --version</code></pre>
-開発版をgitから入れたい場合や、開発に参加する場合はリポジトリを取得して
-<code>python -m pip install -e ".[dev]"</code> を使ってください。</li>
-      <li>最初のサンプルを実行します。
-<pre><code>asl run examples/hello.asl
-asl repl</code></pre></li>
-    </ol>
-    <p>単体バイナリ（<code>asl-go</code> / <code>asl-rust</code>、各4プラットフォーム）と配布ファイル（wheel / sdist）は <a href="https://github.com/aurora-sauce/aurorasauce/releases">GitHubのリリース</a> から取得できます。wheel / sdistはPyPIからも取得できます。</p>
-    <h3>コマンド一覧</h3>
-    <div class="table-wrap"><table>
-      <tbody><tr><th>コマンド</th><th>意味</th></tr>
-      <tr><td><code>asl run ファイル.asl</code></td><td>ファイルを実行する</td></tr>
-      <tr><td><code>asl repl</code></td><td>対話モード。1行ずつ実行し、変数とレシピを保持する。<code>:help</code> で使い方、<code>:quit</code> で終了</td></tr>
-      <tr><td><code>asl check ファイル...</code></td><td>実行せずに構文だけを確かめる。複数ファイルの失敗をまとめて報告する</td></tr>
-      <tr><td><code>asl --version</code> / <code>asl --help</code></td><td>版数と使い方を表示する</td></tr></tbody>
-    </table></div>
+  <section id="features" class="reveal">
+    <div class="section-head">
+      <span class="eyebrow">特徴と流れ</span>
+      <h2>材料をそろえて、味見して、仕上げる</h2>
+      <p>料理の手順になぞらえた読みやすい構文と、学習を止めない丁寧な日本語フィードバックを大切にしています。</p>
+    </div>
+
+    <div class="visual-frame" style="margin-bottom:22px">
+      <img src="assets/aurorasauce-flow.jpg" width="1600" height="720" alt="aurorasauceの流れ図：1 材料をそろえる、2 レシピを書く、3 味見する、4 仕上げる">
+    </div>
+
+    <div class="grid-4">
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">🍳</div>
+        <h3>レシピ風の構文</h3>
+        <p><code>add</code> で材料（変数）、<code>recipe</code> で手順（関数）、<code>serve</code> で戻り値。処理の流れがそのまま読めます。</p>
+      </article>
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">💬</div>
+        <h3>日本語エラーと候補</h3>
+        <p>行番号付きの日本語メッセージに加え、打ち間違いには近い名前を「もしかして」候補として表示します。</p>
+      </article>
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">⚡</div>
+        <h3>Python不要の単体実行</h3>
+        <p>Go製 <code>asl-go</code> と Rust製 <code>asl-rust</code> を各4環境向けに提供。ファイル1つで <code>run</code> から <code>lsp</code> まで動作します。</p>
+      </article>
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">📦</div>
+        <h3>1,979種の組み込み</h3>
+        <p>文字列・数値・日付・ファイル・リスト・辞書・統計・乱数・正規表現・ハッシュ・JSON/CSVまで幅広く収録しています。</p>
+      </article>
+    </div>
   </section>
 
-  <section id="write">
-    <h2>✍️ 構文の見取り図</h2>
-    <p>材料を加えて、レシピにまとめ、味見して出す。基本の流れはこれだけです。</p>
-<pre><code># レシピのレッスン
-add flour = 200;
-add eggs = 2;
+  <section id="install" class="reveal">
+    <div class="section-head">
+      <span class="eyebrow">導入ガイド</span>
+      <h2>環境に合わせて3つの方法で始められます</h2>
+      <p>単体バイナリ（Python不要）が第一のおすすめです。既存のPython環境やVS Codeからの導入にも対応しています。</p>
+    </div>
 
-recipe pancake(flour, eggs) {
-  add total = flour + eggs * 50;
-  if total &gt; 250 {
-    say "生地たっぷり！";
-  } else {
-    say "生地少なめ";
+    <div data-tabs>
+      <div class="tabs" role="tablist" aria-label="導入方法の切り替え">
+        <button class="tab-btn" type="button" role="tab" id="tab-bin" aria-controls="panel-bin" aria-selected="true">単体バイナリ（推奨）</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-pypi" aria-controls="panel-pypi" aria-selected="false" tabindex="-1">Python / PyPI</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-vscode" aria-controls="panel-vscode" aria-selected="false" tabindex="-1">VS Code / エディタ</button>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-bin" aria-labelledby="tab-bin">
+        <h3>単体バイナリ（<code>asl-go</code> / <code>asl-rust</code>）— Python不要</h3>
+        <p>
+          <a href="https://github.com/aurora-sauce/aurorasauce/releases/tag/v2.71.0">GitHubリリース v2.71.0</a>
+          からOS・アーキテクチャに合うファイルを取得して実行できます。どちらも全サブコマンド・<code>import</code>・組み込み全種を含み、検証用の <code>SHA256SUMS</code> も添付されています。
+        </p>
+
+        <div class="table-card" style="margin-bottom:16px">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>環境</th>
+                  <th>Go版（静的リンク）</th>
+                  <th>Rust版（外部クレートなし）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="nowrap">Linux x86_64</td>
+                  <td><code>asl-go-linux-amd64</code></td>
+                  <td><code>asl-rust-linux-amd64</code></td>
+                </tr>
+                <tr>
+                  <td class="nowrap">Linux ARM64</td>
+                  <td><code>asl-go-linux-arm64</code></td>
+                  <td><code>asl-rust-linux-arm64</code></td>
+                </tr>
+                <tr>
+                  <td class="nowrap">Windows x86_64</td>
+                  <td><code>asl-go-windows-amd64.exe</code></td>
+                  <td><code>asl-rust-windows-amd64.exe</code></td>
+                </tr>
+                <tr>
+                  <td class="nowrap">macOS Apple Silicon</td>
+                  <td><code>asl-go-darwin-arm64</code></td>
+                  <td><code>asl-rust-darwin-arm64</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <pre class="copyable"><code># 例: Linux amd64 での確認と実行（必要に応じて chmod +x を実行）
+chmod +x ./asl-go-linux-amd64
+./asl-go-linux-amd64 --version
+./asl-go-linux-amd64 run examples/hello.asl
+
+# Rust版も同じCLIです
+./asl-rust-linux-amd64 run examples/hello.asl
+
+# 添付の SHA256SUMS で整合性確認
+sha256sum -c --ignore-missing SHA256SUMS</code></pre>
+
+        <div class="callout callout-warn">
+          <strong>既知の差異（v2.71.0）:</strong> <code>asl-rust</code> の <code>check</code> で <code>examples/</code> 全179件を一括確認するケースは Python版の約3.9倍かかります（起動・実行系は Python版の約0.02〜0.29倍）。
+        </div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-pypi" aria-labelledby="tab-pypi" hidden>
+        <h3>PyPI（Python 3.11 以上・実行時依存なし）</h3>
+        <p>Python環境がある場合は <a href="https://pypi.org/project/aurora-sauce-language/">PyPI の aurora-sauce-language</a> から導入できます。仮想環境内でのインストールをおすすめします。</p>
+        <pre class="copyable"><code># PyPIからインストール
+python -m pip install aurora-sauce-language
+asl --version
+
+# 最初のサンプルを実行 / 対話モード
+asl run examples/hello.asl
+asl repl</code></pre>
+        <p style="margin-top:14px">開発版をGitHubから直接入れる場合やコントリビュート時：</p>
+        <pre class="copyable"><code># 開発版をgitからインストール
+python -m pip install "git+https://github.com/aurora-sauce/aurorasauce.git@main"
+
+# ローカル開発用（リポジトリ取得後）
+python -m pip install -e ".[dev]"</code></pre>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-vscode" aria-labelledby="tab-vscode" hidden>
+        <h3>VS Code 拡張と他エディタ連携</h3>
+        <p>
+          公式VS Code拡張は最新リリース <strong>v0.1.3</strong> です。
+          <a href="https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce">VS Code マーケットプレイス</a>
+          （<code>i-mabu.aurorasauce</code>）または
+          <a href="https://github.com/aurora-sauce/vscode-aurorasauce/releases/tag/v0.1.3">GitHub Release の VSIX</a>
+          から導入できます。
+        </p>
+        <div class="table-card" style="margin-bottom:14px">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>エディタ / 手段</th>
+                  <th>利用できる機能</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="nowrap">VS Code 拡張（<code>i-mabu.aurorasauce</code>）</td>
+                  <td>シンタックスハイライト、スニペット、補完、ホバー、<code>asl check</code> による診断、整形、ドキュメントシンボル</td>
+                </tr>
+                <tr>
+                  <td class="nowrap">その他のエディタ（<code>asl lsp</code>）</td>
+                  <td>標準入出力（stdio）で言語サーバーを起動し、LSP対応エディタから連携</td>
+                </tr>
+                <tr>
+                  <td class="nowrap">コード整形（<code>asl format</code>）</td>
+                  <td><code>--check</code> で字下げ確認、<code>--write</code> でその場の書き換え</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <pre class="copyable"><code># 整形チェックと上書き
+asl format --check examples/hello.asl
+asl format --write examples/hello.asl
+
+# LSPサーバー起動（エディタ設定から呼び出し）
+asl lsp</code></pre>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">⌨️ CLI コマンド一覧</h3>
+    <div class="table-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>コマンド</th>
+              <th>役割</th>
+              <th>補足</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nowrap"><code>asl run ファイル.asl</code></td>
+              <td><code>.asl</code> ファイルを実行する</td>
+              <td><code>asl-go</code> / <code>asl-rust</code> / Python版で共通</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><code>asl repl</code></td>
+              <td>対話モードで1行ずつ実行する</td>
+              <td><code>:help</code> で使い方と組み込み一覧、<code>:quit</code> で終了</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><code>asl check ファイル...</code></td>
+              <td>実行せずに構文だけを検査する</td>
+              <td>複数ファイルの失敗をまとめて報告</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><code>asl format --check|--write ファイル...</code></td>
+              <td>インデントと体裁の確認・整形を行う</td>
+              <td>CIでは <code>--check</code> が便利</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><code>asl lsp</code></td>
+              <td>言語サーバーを起動する</td>
+              <td>標準入出力経由でエディタと連携</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><code>asl --version</code> / <code>asl --help</code></td>
+              <td>版数とヘルプを表示する</td>
+              <td>インストール確認に使える</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="syntax" class="reveal">
+    <div class="section-head">
+      <span class="eyebrow">構文リファレンス</span>
+      <h2>ひと目で分かる書き方とエラー表示</h2>
+      <p>基本の流れは「材料を加えて、レシピにまとめ、味見して出す」だけ。主要な文法と日本語エラーの実例をまとめました。</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px">
+      <div class="code-card">
+        <div class="code-bar">
+          <span class="code-title">
+            <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            syntax-overview.asl
+          </span>
+          <button class="copy-btn" type="button" data-copy-target="syntax-sample">コピー</button>
+        </div>
+        <pre id="syntax-sample"><code><span class="tok-com"># 変数・条件分岐・繰り返し・関数をまとめた例</span>
+<span class="tok-kw">add</span> flour = <span class="tok-num">200</span>;
+<span class="tok-kw">add</span> eggs = <span class="tok-num">2</span>;
+
+<span class="tok-kw">recipe</span> <span class="tok-fn">pancake</span>(flour, eggs) {
+  <span class="tok-kw">add</span> total = flour + eggs * <span class="tok-num">50</span>;
+  <span class="tok-kw">if</span> total &gt; <span class="tok-num">250</span> {
+    <span class="tok-kw">say</span> <span class="tok-str">"生地たっぷり！"</span>;
+  } <span class="tok-kw">else</span> {
+    <span class="tok-kw">say</span> <span class="tok-str">"生地少なめ"</span>;
   }
-  repeat 3 {
-    say "かき混ぜる";
+  <span class="tok-kw">repeat</span> <span class="tok-num">3</span> {
+    <span class="tok-kw">say</span> <span class="tok-str">"かき混ぜる"</span>;
   }
-  serve total;
+  <span class="tok-kw">serve</span> total;
 }
 
-say pancake(flour, eggs);</code></pre>
-    <div class="table-wrap"><table>
-      <tbody><tr><th>書き方</th><th>意味</th></tr>
-      <tr><td><code># コメント</code></td><td>行の終わりまでコメント</td></tr>
-      <tr><td><code>say "…";</code></td><td>表示する</td></tr>
-      <tr><td><code>add 名前 = 式;</code> / <code>名前 = 式;</code></td><td>変数の宣言と書き換え</td></tr>
-      <tr><td><code>200</code> / <code>3.14</code> / <code>"文字列"</code> / <code>true</code> / <code>false</code></td><td>数値、文字列、真偽値</td></tr>
-      <tr><td><code>+ - * / %</code>、<code>== != &lt; &lt;= &gt; &gt;=</code></td><td>四則演算と余り、比較。文字列同士の <code>+</code> は結合</td></tr>
-      <tr><td><code>[1, 2, 3]</code> / <code>{"卵": 2}</code></td><td>リストと辞書（キーは文字列）。添字は0始まりで、<code>list[0] = 値;</code> のように書き換えられる</td></tr>
-      <tr><td><code>if 条件 { … } else { … }</code></td><td>条件分岐（条件は真偽値でなければならない）</td></tr>
-      <tr><td><code>repeat N { … }</code> / <code>while 条件 { … }</code></td><td>繰り返し。<code>break;</code> で抜け、<code>continue;</code> で次へ進む</td></tr>
-      <tr><td><code>recipe 名前(引数) { … }</code> / <code>serve 値;</code></td><td>レシピ（関数）の定義と戻り値。引数と中で <code>add</code> した変数はローカルで、再帰もできる</td></tr>
-      <tr><td><code>ask "質問"</code></td><td>入力を文字列として受け取る式。計算に使うときは <code>number(ask "個数は？")</code></td></tr>
-      <tr><td><code>try { … } rescue { … }</code></td><td>実行エラーを受け止める。<code>rescue 名前 { … }</code> でエラーメッセージを文字列として受け取れる</td></tr>
-      <tr><td><code>import "recipes.asl";</code></td><td>別ファイルを取り込む</td></tr></tbody>
-    </table></div>
-    <h3>エラー表示の例</h3>
-    <p>名前を間違えると、行番号と「もしかして」候補が添えられます。</p>
-<pre><code>add sugar = 1;
+<span class="tok-kw">say</span> <span class="tok-fn">pancake</span>(flour, eggs);</code></pre>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+        <h3>💬 やさしい日本語エラーの例</h3>
+        <p>変数名を打ち間違えても、行番号と一緒に「もしかして」候補を教えてくれます。</p>
+        <pre class="copyable"><code>add sugar = 1;
 say sugarr;</code></pre>
-    <p class="err">❌ 実行エラー: line 2: 変数 'sugarr' は定義されていません（もしかして 'sugar' ですか）</p>
-    <p>文末の <code>;</code> を忘れた場合も、場所が示されます。</p>
-    <p class="err">❌ 構文エラー: line 2: ';' が必要です</p>
-  </section>
+        <div class="err-panel">❌ 実行エラー: line 2: 変数 'sugarr' は定義されていません（もしかして 'sugar' ですか）</div>
+        <p style="margin-top:14px">文末の <code>;</code> を忘れた場合も、不足している場所が明確です。</p>
+        <div class="err-panel">❌ 構文エラー: line 2: ';' が必要です</div>
+      </div>
+    </div>
 
-  <section id="samples">
-    <h2>🍽️ サンプルと読む順番</h2>
-    <p><code>examples/</code> に179件のサンプルがあります。まずはこの順番がおすすめです。</p>
-    <ol class="steps">
-      <li><code>hello.asl</code> — 最初の一歩、表示</li>
-      <li><code>ingredients.asl</code> — 変数と計算</li>
-      <li><code>tasting.asl</code> — 条件分岐</li>
-      <li><code>stirring.asl</code> — 繰り返し</li>
-      <li><code>pancake.asl</code> — レシピ（関数）</li>
-      <li><code>chat.asl</code> — 入力と対話</li>
-      <li><code>basket.asl</code> / <code>pantry.asl</code> — リストと辞書</li>
-      <li><code>seasoning.asl</code> — 文字列操作</li>
-      <li><code>calendar.asl</code> — 日付と時刻</li>
-      <li><code>notebook.asl</code> / <code>recipe_card.asl</code> — ファイルとJSON</li>
-    </ol>
-    <p>実行は <code>asl run examples/ファイル名.asl</code> です。全サンプルは
-    <a href="https://github.com/aurora-sauce/aurorasauce/tree/main/examples">GitHubの examples</a> で見られます。</p>
-  </section>
-
-  <section id="builtins">
-    <h2>🔍 組み込みの探し方</h2>
-    <div class="grid">
-      <div class="card"><h3>対話モードの :help</h3><p><code>asl repl</code> で <code>:help</code> と入力すると、使い方と組み込みの一覧が表示されます。</p></div>
-      <div class="card"><h3>READMEの機能一覧</h3><p><a href="https://github.com/aurora-sauce/aurorasauce/blob/main/README.md">日本語README</a> に、Phaseごとの機能と対応するサンプルがまとまっています。</p></div>
-      <div class="card"><h3>サンプルから探す</h3><p>やりたいことに近いサンプルを開くと、その分野の組み込みの使い方が分かります。</p></div>
-      <div class="card"><h3>「もしかして」候補</h3><p>名前を間違えると、近い定義済みの名前が候補として添えられます。同名のレシピを定義した場合はそちらが優先されます。</p></div>
+    <div class="table-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>分類</th>
+              <th>書き方</th>
+              <th>説明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nowrap"><span class="badge badge-ok">基本</span></td>
+              <td><code># コメント</code> / <code>say "…";</code></td>
+              <td>行末コメントと画面出力</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="badge badge-ok">基本</span></td>
+              <td><code>add 名前 = 式;</code> / <code>名前 = 式;</code></td>
+              <td>変数の宣言と再代入</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="badge badge-info">値</span></td>
+              <td><code>200</code> / <code>3.14</code> / <code>"文字"</code> / <code>true</code> / <code>false</code></td>
+              <td>数値・文字列・真偽値。四則演算・余り <code>%</code>、文字列の <code>+</code> で結合</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="badge badge-info">集合</span></td>
+              <td><code>[1, 2, 3]</code> / <code>{"卵": 2}</code></td>
+              <td>リスト（0始まり添字）と辞書（文字列キー）。<code>list[0] = 値;</code> で更新可</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="badge badge-accent">制御</span></td>
+              <td><code>if 条件 { … } else { … }</code></td>
+              <td>条件分岐（条件は真偽値のみ許可）</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="badge badge-accent">制御</span></td>
+              <td><code>repeat N { … }</code> / <code>while 条件 { … }</code></td>
+              <td>繰り返し。<code>break;</code> と <code>continue;</code> に対応</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="badge">構造</span></td>
+              <td><code>recipe 名前(引数) { … }</code> / <code>serve 値;</code></td>
+              <td>関数定義と戻り値。ローカル変数・再帰に対応</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="badge">対話</span></td>
+              <td><code>ask "質問"</code></td>
+              <td>入力を文字列で受け取る。計算時は <code>number(ask "個数は？")</code></td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="badge">安全</span></td>
+              <td><code>try { … } rescue 名前 { … }</code></td>
+              <td>実行エラーを捕捉し、メッセージを文字列として受け取れる</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><span class="badge">分割</span></td>
+              <td><code>import "recipes.asl";</code></td>
+              <td>別ファイルのレシピを取り込む（本体CLIのみ）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <section id="trouble">
-    <h2>🧭 よくあるつまずき</h2>
-    <div class="grid">
-      <div class="card"><h3><code>asl</code> が見つからない</h3><p>仮想環境を有効化してからインストールしたか確かめます。有効化の手順は導入手順の2番目です。版数は <code>asl --version</code> で確認できます。</p></div>
-      <div class="card"><h3>文末の <code>;</code> 忘れ</h3><p>文の終わりには <code>;</code> が必要です（対話モードでは省略できます）。<code>asl check ファイル.asl</code> で実行前に確かめられます。</p></div>
-      <div class="card"><h3>条件が真偽値でない</h3><p><code>if</code> と <code>while</code> の条件は <code>true</code> / <code>false</code> でなければなりません。数値をそのまま条件には書けず、<code>total &gt; 250</code> のように比較します。</p></div>
-      <div class="card"><h3>名前の間違い</h3><p>未定義の変数・レシピのエラーには、近い定義済みの名前が「もしかして」候補として添えられます。候補が無いときは、宣言した場所とつづりを見比べます。</p></div>
-      <div class="card"><h3>入力を計算に使えない</h3><p><code>ask</code> の戻り値は文字列です。数値として使うときは <code>number(ask "個数は？")</code> のように変換します。</p></div>
-      <div class="card"><h3>組み込みの名前が分からない</h3><p><code>asl repl</code> の <code>:help</code>、日本語READMEの機能一覧、近いサンプルの順に探すと見つかります。</p></div>
+  <section class="reveal">
+    <div class="cta-banner">
+      <div>
+        <span class="eyebrow" style="background:rgba(94,240,184,0.12);border-color:rgba(94,240,184,0.4);color:#8ef5be">インストール不要</span>
+        <h2>ブラウザの中だけで、今すぐ動かせる</h2>
+        <p>
+          プレイグラウンドはページ内だけで完結するため、入力コードが外部へ送信されることはありません。
+          基本構文・リスト・辞書・<code>try/rescue</code> を含む6つのサンプルからすぐ試せます。
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="playground.html">プレイグラウンドを開く →</a>
+        </div>
+      </div>
+      <div class="cta-visual">
+        <img src="assets/aurorasauce-docs.jpg" width="1600" height="686" alt="オーロラ色の鍋から幾何学図形が立ち上るイラスト">
+      </div>
+    </div>
+
+    <div class="table-card" style="margin-top:16px">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>ブラウザ版プレイグラウンド</th>
+              <th>本体 CLI（<code>asl-go</code> / <code>asl-rust</code> / PyPI）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>導入</td>
+              <td>不要（URLを開くだけ）</td>
+              <td>単体バイナリ取得または <code>pip install</code></td>
+            </tr>
+            <tr>
+              <td>構文</td>
+              <td>基本構文・関数・ループ・リスト・辞書・<code>try/rescue</code></td>
+              <td>全構文（<code>import</code> を含む）</td>
+            </tr>
+            <tr>
+              <td>組み込み</td>
+              <td>よく使う抜粋版（29種）</td>
+              <td>全1,979種</td>
+            </tr>
+            <tr>
+              <td>ファイル入出力・LSP</td>
+              <td>非対応（ページ内完結）</td>
+              <td>対応（<code>format</code> / <code>check</code> / <code>lsp</code> も同梱）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <section id="history">
-    <h2>📜 更新履歴</h2>
-    <ul>
-      <li><strong>v2.71.0</strong>（2026-12-31）— Python不要の単体実行系asl-go / asl-rustを追加し、ドキュメントを日本語正本へ統一</li>
-      <li><strong>v2.70.1</strong>（2026-12-30）— 公式サイトとVS Code拡張を専用リポジトリへ分離し、本体をaurora-sauce組織へ移管。リリース自動化と導入案内の整備</li>
-      <li><strong>v2.70.0</strong>（2026-12-26）— 外部提供の改善。プレイグラウンド、VS Code 拡張と言語サーバー、整形、「もしかして」候補の拡充、サンプルと読み順、英語ドキュメント</li>
-      <li><strong>v2.69.0</strong>（2026-12-25）— 日付と時刻の拡充16。年代・世紀・千年紀の月数、過ぎた週数と残り週数、過ぎた営業日と週末の日数</li>
-      <li><strong>v2.68.0</strong>（2026-12-25）— 文字列の拡充17。7等分した各部分の抽出、ちょうどでない長さの単語と行、隣り合う長さの積</li>
-      <li><strong>v2.67.0</strong>（2026-12-25）— 整数と割合の拡充14。多角数とカプレカ数の判定、完全順列の数、parts per sextillion への変換</li>
-    </ul>
-    <p>全履歴は <a href="https://github.com/aurora-sauce/aurorasauce/blob/main/CHANGELOG.md">変更履歴</a>、配布ファイルは <a href="https://github.com/aurora-sauce/aurorasauce/releases">リリース</a> をご覧ください。</p>
+  <section id="samples" class="reveal">
+    <div class="section-head">
+      <span class="eyebrow">サンプルガイド</span>
+      <h2>おすすめの読む順番（全179件から抜粋）</h2>
+      <p>最初は上から順に <code>asl run examples/ファイル名.asl</code> で実行して動きを確かめるのが近道です。</p>
+    </div>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>順</th>
+              <th>ファイル名</th>
+              <th>テーマ</th>
+              <th>学べること</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="nowrap">1</td><td><code>hello.asl</code></td><td><span class="badge badge-ok">最初の一歩</span></td><td><code>say</code> による表示</td></tr>
+            <tr><td class="nowrap">2</td><td><code>ingredients.asl</code></td><td><span class="badge badge-ok">基礎</span></td><td>変数（<code>add</code>）と計算</td></tr>
+            <tr><td class="nowrap">3</td><td><code>tasting.asl</code></td><td><span class="badge badge-accent">制御</span></td><td><code>if</code> / <code>else</code> の条件分岐</td></tr>
+            <tr><td class="nowrap">4</td><td><code>stirring.asl</code></td><td><span class="badge badge-accent">制御</span></td><td><code>repeat</code> などの繰り返し</td></tr>
+            <tr><td class="nowrap">5</td><td><code>pancake.asl</code></td><td><span class="badge badge-info">関数</span></td><td><code>recipe</code> と <code>serve</code></td></tr>
+            <tr><td class="nowrap">6</td><td><code>chat.asl</code></td><td><span class="badge">対話</span></td><td><code>ask</code> による入力と対話</td></tr>
+            <tr><td class="nowrap">7</td><td><code>basket.asl</code></td><td><span class="badge badge-info">集合</span></td><td>リストの操作と添字参照</td></tr>
+            <tr><td class="nowrap">8</td><td><code>pantry.asl</code></td><td><span class="badge badge-info">集合</span></td><td>辞書の作成・参照・更新</td></tr>
+            <tr><td class="nowrap">9</td><td><code>seasoning.asl</code></td><td><span class="badge">応用</span></td><td>文字列操作の組み込み</td></tr>
+            <tr><td class="nowrap">10</td><td><code>calendar.asl</code></td><td><span class="badge">応用</span></td><td>日付と時刻の扱い</td></tr>
+            <tr><td class="nowrap">11</td><td><code>notebook.asl</code></td><td><span class="badge">応用</span></td><td>ファイル入出力</td></tr>
+            <tr><td class="nowrap">12</td><td><code>recipe_card.asl</code></td><td><span class="badge">応用</span></td><td>JSONデータの読み書き</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p style="margin:12px 0 0;color:var(--muted);font-size:0.9rem">
+      全179件の一覧と目的別の読み順は
+      <a href="https://github.com/aurora-sauce/aurorasauce/tree/main/examples">GitHub の examples/</a>
+      で確認できます。
+    </p>
   </section>
 
-  <section id="links">
-    <h2>🔗 リンクとライセンス</h2>
-    <ul>
-      <li><a href="https://github.com/aurora-sauce/aurorasauce">GitHub リポジトリ</a></li>
-      <li><a href="https://github.com/aurora-sauce/aurorasauce/blob/main/README.md">日本語README（マニュアル）</a></li>
-      <li><a href="https://github.com/aurora-sauce/aurorasauce/blob/main/README.en.md">English README</a></li>
-      <li><a href="https://github.com/aurora-sauce/aurorasauce/releases">リリース</a></li>
-      <li><a href="https://github.com/aurora-sauce/aurorasauce/blob/main/CHANGELOG.md">変更履歴</a></li>
-      <li><a href="https://github.com/aurora-sauce/aurorasauce/issues">イシュー</a></li>
-      <li><a href="https://github.com/aurora-sauce/aurorasauce/blob/main/CONTRIBUTING.md">貢献の手引き</a></li>
-    </ul>
-    <p>ライセンスは Apache License 2.0 です。詳しくは
-    <a href="https://github.com/aurora-sauce/aurorasauce/blob/main/LICENSE">LICENSE</a> をご覧ください。</p>
+  <section id="trouble" class="reveal">
+    <div class="section-head">
+      <span class="eyebrow">サポート</span>
+      <h2>組み込みの探し方と、よくあるつまずき</h2>
+      <p>困ったときは対話モードの <code>:help</code> か、下の早見表を先に確認してみてください。</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:22px">
+      <div class="card">
+        <h3><code>:help</code> で確認</h3>
+        <p><code>asl repl</code> で <code>:help</code> を入力すると、使い方と組み込みの一覧が表示されます。</p>
+      </div>
+      <div class="card">
+        <h3>本体 README を見る</h3>
+        <p><a href="https://github.com/aurora-sauce/aurorasauce/blob/main/README.md">日本語README</a> に Phase ごとの機能と対応サンプルが整理されています。</p>
+      </div>
+      <div class="card">
+        <h3>サンプルから逆引き</h3>
+        <p>やりたいことに近い <code>examples/*.asl</code> を開くと、実用的な呼び出し方がそのまま分かります。</p>
+      </div>
+      <div class="card">
+        <h3>候補メッセージを活用</h3>
+        <p>名前を間違えると近い定義済み名が提案されます。同名のレシピを定義した場合はそちらが優先されます。</p>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>よくある症状</th>
+              <th>主な原因</th>
+              <th>解決策</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>asl</code> が見つからない</td>
+              <td>仮想環境が無効、または単体バイナリにパスが通っていない</td>
+              <td>仮想環境を有効化するか、単体バイナリを <code>./asl-go-...</code> のようにパス指定で実行し、<code>--version</code> を確認</td>
+            </tr>
+            <tr>
+              <td>Linux / macOS でバイナリが起動できない</td>
+              <td>実行権限が付いていない</td>
+              <td><code>chmod +x ./asl-go-linux-amd64</code> 等を実行する</td>
+            </tr>
+            <tr>
+              <td>構文エラーで止まる</td>
+              <td>文末の <code>;</code> 忘れ</td>
+              <td><code>asl check ファイル.asl</code> で実行前にまとめて確認する（対話モードは省略可）</td>
+            </tr>
+            <tr>
+              <td><code>if</code> / <code>while</code> がエラーになる</td>
+              <td>条件に数値や文字列を直接渡している</td>
+              <td><code>total &gt; 250</code> のように比較し、<code>true</code> / <code>false</code> になる式にする</td>
+            </tr>
+            <tr>
+              <td><code>ask</code> の値で足し算できない</td>
+              <td><code>ask</code> の戻り値は常に文字列</td>
+              <td><code>number(ask "個数は？")</code> のように数値へ変換する</td>
+            </tr>
+            <tr>
+              <td>変数・レシピが未定義になる</td>
+              <td>つづり違い、またはスコープ外からの参照</td>
+              <td>エラーの「もしかして」候補と、<code>add</code> で宣言した位置を見比べる</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="history" class="reveal">
+    <div class="section-head">
+      <span class="eyebrow">エコシステムと履歴</span>
+      <h2>関連リポジトリと最近の更新</h2>
+      <p>本体・公式サイト・VS Code拡張は <code>aurora-sauce</code> 組織下で管理しています。</p>
+    </div>
+
+    <div class="table-card" style="margin-bottom:24px">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>リポジトリ</th>
+              <th>役割</th>
+              <th>公開先 / 最新版</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nowrap"><a href="https://github.com/aurora-sauce/aurorasauce"><code>aurora-sauce/aurorasauce</code></a></td>
+              <td>処理系（Python / Go / Rust）、サンプル179件、言語ドキュメント正本</td>
+              <td><a href="https://github.com/aurora-sauce/aurorasauce/releases/tag/v2.71.0">v2.71.0</a> / <a href="https://pypi.org/project/aurora-sauce-language/">PyPI</a></td>
+            </tr>
+            <tr>
+              <td class="nowrap"><a href="https://github.com/aurora-sauce/aurorasauce-site"><code>aurora-sauce/aurorasauce-site</code></a></td>
+              <td>公式サイトとブラウザ版プレイグラウンド（このサイト）</td>
+              <td><a href="https://aurorasauce.vercel.app/">aurorasauce.vercel.app</a></td>
+            </tr>
+            <tr>
+              <td class="nowrap"><a href="https://github.com/aurora-sauce/vscode-aurorasauce"><code>aurora-sauce/vscode-aurorasauce</code></a></td>
+              <td>VS Code 拡張（ハイライト・補完・診断・整形）</td>
+              <td><a href="https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce">Marketplace</a> / <a href="https://github.com/aurora-sauce/vscode-aurorasauce/releases/tag/v0.1.3">v0.1.3</a></td>
+            </tr>
+            <tr>
+              <td class="nowrap"><a href="https://github.com/aurora-sauce/.github"><code>aurora-sauce/.github</code></a></td>
+              <td>組織プロフィールと共通メタデータ</td>
+              <td><a href="https://github.com/aurora-sauce">github.com/aurora-sauce</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">📜 主な更新履歴（本体リリース追随）</h3>
+    <div class="table-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>版</th>
+              <th>日付</th>
+              <th>主な内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nowrap"><span class="badge badge-ok">v2.71.0</span></td>
+              <td class="nowrap">2026-12-31</td>
+              <td>Python不要の単体実行系 <code>asl-go</code> / <code>asl-rust</code> を追加し、ドキュメントを日本語正本へ統一</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><code>v2.70.1</code></td>
+              <td class="nowrap">2026-12-30</td>
+              <td>公式サイトとVS Code拡張を専用リポジトリへ分離し、本体を <code>aurora-sauce</code> 組織へ移管</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><code>v2.70.0</code></td>
+              <td class="nowrap">2026-12-26</td>
+              <td>プレイグラウンド、VS Code拡張と言語サーバー、整形、「もしかして」候補、英語ドキュメントを拡充</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><code>v2.69.0</code></td>
+              <td class="nowrap">2026-12-25</td>
+              <td>日付と時刻の拡充16（年代・世紀・千年紀の月数、経過/残り週数、営業日・週末の日数）</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><code>v2.68.0</code></td>
+              <td class="nowrap">2026-12-25</td>
+              <td>文字列の拡充17（7等分抽出、指定外長の単語と行、隣接長の積）</td>
+            </tr>
+            <tr>
+              <td class="nowrap"><code>v2.67.0</code></td>
+              <td class="nowrap">2026-12-25</td>
+              <td>整数と割合の拡充14（多角数・カプレカ数判定、完全順列数、parts per sextillion 変換）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p style="margin:12px 0 0;color:var(--muted);font-size:0.9rem">
+      全履歴は <a href="https://github.com/aurora-sauce/aurorasauce/blob/main/CHANGELOG.md">本体の変更履歴</a>、
+      配布ファイルは <a href="https://github.com/aurora-sauce/aurorasauce/releases">GitHub リリース</a> を参照してください。
+    </p>
   </section>
 </main>
 
-<footer><div class="wrap">
-  <p>🍅 Aurora Sauce Language — Code it. Mix it. Taste it.</p>
-</div></footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="./" style="margin-bottom:10px"><span class="brand-mark" aria-hidden="true">🍅</span>Aurora Sauce Language</a>
+        <p style="margin:0;color:var(--muted);font-size:0.88rem">Code it. Mix it. Taste it.<br>料理レシピ風に書ける学習用の小さなプログラミング言語です。</p>
+      </div>
+      <div class="footer-col">
+        <h3>サイト</h3>
+        <ul>
+          <li><a href="#features">特徴と流れ</a></li>
+          <li><a href="#install">導入ガイド</a></li>
+          <li><a href="#syntax">構文リファレンス</a></li>
+          <li><a href="playground.html">プレイグラウンド</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>ドキュメント</h3>
+        <ul>
+          <li><a href="https://github.com/aurora-sauce/aurorasauce/blob/main/README.md">日本語README（本体）</a></li>
+          <li><a href="https://github.com/aurora-sauce/aurorasauce/blob/main/README.en.md">English README</a></li>
+          <li><a href="https://github.com/aurora-sauce/aurorasauce/blob/main/CHANGELOG.md">変更履歴</a></li>
+          <li><a href="https://github.com/aurora-sauce/aurorasauce/tree/main/examples">サンプル一覧</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>コミュニティ・配布</h3>
+        <ul>
+          <li><a href="https://github.com/aurora-sauce/aurorasauce/releases">GitHub リリース</a></li>
+          <li><a href="https://pypi.org/project/aurora-sauce-language/">PyPI パッケージ</a></li>
+          <li><a href="https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce">VS Code 拡張</a></li>
+          <li><a href="https://github.com/aurora-sauce/aurorasauce/issues">イシュー・報告</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© aurora-sauce — Apache License 2.0</span>
+      <span><a href="https://github.com/aurora-sauce/aurorasauce/blob/main/LICENSE">LICENSE</a> ・ <a href="https://github.com/aurora-sauce/aurorasauce/blob/main/CONTRIBUTING.md">貢献の手引き</a> ・ <a href="https://github.com/aurora-sauce/aurorasauce-site">サイトソース</a></span>
+    </div>
+  </div>
+</footer>
 
-<script>
-(function(){
-  var btn=document.getElementById('theme');
-  function apply(t){
-    document.documentElement.setAttribute('data-theme',t);
-    btn.textContent = t==='dark' ? '☀️ 明るく' : '🌌 夜空';
-    try{localStorage.setItem('asl-site-theme',t);}catch(e){}
-  }
-  var saved=null;
-  try{saved=localStorage.getItem('asl-site-theme');}catch(e){}
-  if(saved==='light'||saved==='dark'){apply(saved);}
-  btn.addEventListener('click',function(){
-    apply(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
-    // 💡 切替のたびにボタンが小さく弾む
-    btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
-  });
-  // 🎨 初回表示が終わってから色の遷移を有効にする
-  requestAnimationFrame(function(){requestAnimationFrame(function(){
-    document.documentElement.classList.add('theme-anim');
-  });});
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // 🧭 スクロールするとヘッダーに影が付く
-  var header=document.querySelector('header'), ticking=false;
-  function onScroll(){
-    header.classList.toggle('scrolled',window.scrollY>8);
-    ticking=false;
-  }
-  window.addEventListener('scroll',function(){
-    if(!ticking){ticking=true;requestAnimationFrame(onScroll);}
-  },{passive:true});
-  onScroll();
-  // 📜 節が画面に入ったら浮かび上がらせる
-  var sections=document.querySelectorAll('main section');
-  if(reduce||!('IntersectionObserver' in window)){
-    sections.forEach(function(sec){sec.classList.add('in');});
-  }else{
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);
-          setTimeout(function(){en.target.classList.add('settled');},1100);}
-      });
-    },{threshold:.08,rootMargin:'0px 0px -6% 0px'});
-    sections.forEach(function(sec){
-      sec.querySelectorAll('.card').forEach(function(card,i){
-        card.style.setProperty('--i',i);
-      });
-      sec.classList.add('reveal');
-      io.observe(sec);
-    });
-  }
-  // 📋 コード例にコピーボタンを付ける
-  document.querySelectorAll('pre').forEach(function(pre){
-    var wrap=document.createElement('div');
-    wrap.className='code-wrap';
-    pre.parentNode.insertBefore(wrap,pre);
-    wrap.appendChild(pre);
-    var copy=document.createElement('button');
-    copy.type='button'; copy.className='copy-btn'; copy.textContent='コピー';
-    copy.setAttribute('aria-label','コードをコピー');
-    copy.addEventListener('click',function(){
-      function done(){
-        copy.textContent='コピー済み ✓'; copy.classList.add('done');
-        setTimeout(function(){copy.textContent='コピー';copy.classList.remove('done');},1600);
-      }
-      var text=pre.innerText;
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(done,function(){fallback();});
-      }else{fallback();}
-      function fallback(){
-        var ta=document.createElement('textarea');
-        ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
-        document.body.appendChild(ta); ta.select();
-        try{document.execCommand('copy');done();}catch(e){}
-        document.body.removeChild(ta);
-      }
-    });
-    wrap.appendChild(copy);
-  });
-})();
-</script>
+<script src="site.js"></script>
 </body>
 </html>

@@ -4,13 +4,18 @@
 
 [日本語](SECURITY.md) | [English](SECURITY.en.md)
 
-Please do not open a public issue for security problems. Use GitHub
-private vulnerability reporting (the repository's **Security** tab →
-**Report a vulnerability**). If that is unavailable, open an issue
-without details asking for a private contact route. Never include
-real tokens or other secrets.
+## 📌 Reporting Summary
 
-In scope: secret leakage, unintended external transmission or
-connections, and crafted input leading to crashes or code execution
-in aurora-sauce/aurorasauce-site. This is a small personal project, so responses may take
-time; fixes go into the next release where possible.
+| Item | Policy |
+| --- | --- |
+| Preferred channel | GitHub private vulnerability reporting (**Security** tab → **Report a vulnerability**) |
+| Fallback | Open an issue without technical details asking for a private contact route |
+| Do not include | Public disclosure of vulnerability details, real tokens, or other secrets |
+| Response timeline | Small personal project; responses may take time, and fixes ship in the next release where possible |
+
+## 🛡️ Scope
+
+| Category | Examples |
+| --- | --- |
+| In scope (this repo) | Secret leakage, unintended external transmission/connections, crafted input causing crashes or code execution in `aurora-sauce/aurorasauce-site` |
+| Core repository | Language/runtime/CLI issues belong under [aurora-sauce/aurorasauce's security policy](https://github.com/aurora-sauce/aurorasauce/blob/main/SECURITY.md) |

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,54 +13,158 @@
 <meta property="og:image" content="https://aurorasauce.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://aurorasauce.vercel.app/og-image.png">
-<style>
-:root{--bg:#071018;--card:#122539;--text:#eef7f2;--muted:#a9c4bd;--accent:#ffb59e;--accent2:#7bf1c0;--border:#23415c;--code:#050d14}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px 48px}
-a{color:var(--accent)}
-h1{font-size:clamp(1.6rem,5vw,2.4rem)}
-textarea{width:100%;min-height:260px;background:var(--code);color:#c8ffe2;border:1px solid var(--border);border-radius:12px;padding:14px;font-family:Consolas,"Noto Sans Mono",monospace;font-size:1rem;line-height:1.6}
-textarea#inputs{min-height:64px}
-label{display:block;margin:18px 0 6px;font-weight:700}
-button{margin:14px 8px 0 0;padding:10px 22px;border-radius:999px;border:1px solid var(--border);background:linear-gradient(90deg,#ffb59e,#ffd9a0);color:#3a1c10;font-weight:700;cursor:pointer;font:inherit}
-button.sub{background:var(--card);color:var(--text)}
-select{padding:8px 12px;border-radius:999px;background:var(--card);color:var(--text);border:1px solid var(--border);font:inherit}
-pre{background:var(--code);color:#c8ffe2;border:1px solid var(--border);border-radius:12px;padding:14px;min-height:96px;white-space:pre-wrap;word-break:break-word}
-.note{color:var(--muted)}
-.err{color:#ffb59e}
-</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>">
+<script>
+try {
+  var t = localStorage.getItem("asl-site-theme");
+  if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-<p><a href="./">← 公式サイトへ戻る</a></p>
-<h1>🍅 プレイグラウンド</h1>
-<p>入れる前に試せます。基本構文とよく使う組み込みだけの抜粋版で、
-ファイル・import・全組み込みは本体（<code>asl</code>）でどうぞ。</p>
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">🍅</span>Aurora Sauce Language</a>
+      <div class="nav-links">
+        <a href="./">トップへ戻る</a>
+        <a href="./#install">導入</a>
+        <a href="./#syntax">構文</a>
+        <a href="playground.html" class="active nav-cta">プレイグラウンド</a>
+        <a href="https://github.com/aurora-sauce/aurorasauce">GitHub</a>
+      </div>
+      <button id="theme" class="theme-btn" type="button" aria-label="テーマ切替" aria-pressed="false">☀️ ライト</button>
+    </nav>
+  </div>
+</header>
 
-<label for="sample">サンプル</label>
-<select id="sample">
-  <option value="pancake">パンケーキ（レシピ）</option>
-  <option value="first">はじめの一歩</option>
-  <option value="shopping">買い物リスト</option>
-  <option value="ask">入力を受け取る</option>
-</select>
+<main class="wrap">
+  <section class="pg-hero">
+    <div>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>ブラウザ内実行 ・ 外部送信なし</span>
+      <h1>プレイグラウンド</h1>
+      <p>基本構文とよく使う組み込み29種を、入れる前にその場で試せます。ファイル・<code>import</code>・全1,979種は本体（<code>asl</code>）をご利用ください。</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-sub btn-sm" href="./#install">本体を導入する →</a>
+    </div>
+  </section>
 
-<label for="source">コード</label>
-<textarea id="source" spellcheck="false"></textarea>
+  <div class="sample-bar" role="group" aria-label="サンプル選択">
+    <button type="button" class="sample-chip active" data-sample="pancake">パンケーキ</button>
+    <button type="button" class="sample-chip" data-sample="first">はじめの一歩</button>
+    <button type="button" class="sample-chip" data-sample="shopping">買い物リスト</button>
+    <button type="button" class="sample-chip" data-sample="loop">繰り返し</button>
+    <button type="button" class="sample-chip" data-sample="rescue">エラー処理</button>
+    <button type="button" class="sample-chip" data-sample="ask">入力（ask）</button>
+    <div class="sample-select-wrap">
+      <label for="sample">一覧:</label>
+      <select id="sample">
+        <option value="pancake">パンケーキ（レシピ）</option>
+        <option value="first">はじめの一歩</option>
+        <option value="shopping">買い物リスト（リスト・辞書）</option>
+        <option value="loop">繰り返し（while / repeat）</option>
+        <option value="rescue">エラー処理（try / rescue）</option>
+        <option value="ask">入力を受け取る（ask）</option>
+      </select>
+    </div>
+  </div>
 
-<label for="inputs">入力（ask 用、1 行に 1 件）</label>
-<textarea id="inputs" spellcheck="false"></textarea>
+  <div class="pg-grid">
+    <div class="pane">
+      <div class="pane-head">
+        <label for="source">コード（<code>.asl</code>）</label>
+        <span class="pane-actions">
+          <span class="pane-meta" id="line-count">0 行</span>
+          <button type="button" class="btn btn-sub btn-sm" id="reset">元に戻す</button>
+        </span>
+      </div>
+      <textarea id="source" class="code-input" spellcheck="false" aria-label="Aurora Sauce Language コードエディタ"></textarea>
+      <div class="pg-toolbar">
+        <div class="btn-row">
+          <button id="run" class="btn btn-primary btn-sm" type="button">▶ 実行する</button>
+          <button id="clear" class="btn btn-sub btn-sm" type="button">出力を消す</button>
+        </div>
+        <span class="pane-meta">ショートカット: <span class="kbd">Ctrl</span> + <span class="kbd">Enter</span>（Mac は <span class="kbd">⌘</span>）</span>
+      </div>
+    </div>
 
-<div>
-  <button id="run" type="button">▶ 実行する</button>
-  <button id="clear" class="sub" type="button">出力を消す</button>
-</div>
+    <div class="pg-side">
+      <div class="pane">
+        <div class="pane-head">
+          <label for="inputs">入力（<code>ask</code> 用・1行に1件）</label>
+          <span class="pane-meta">省略可</span>
+        </div>
+        <textarea id="inputs" class="ask-input" spellcheck="false" placeholder="例: オーロラ"></textarea>
+      </div>
 
-<label for="output">出力</label>
-<pre id="output" aria-live="polite"></pre>
-<p class="note">実行はこのページの中だけで行われ、送信されません。</p>
-</div>
+      <div class="pane pg-output-pane">
+        <div class="pane-head">
+          <label for="output">出力</label>
+          <span class="pane-actions">
+            <span id="status" class="badge">待機中</span>
+            <button type="button" class="btn btn-sub btn-sm" data-copy-target="output">コピー</button>
+          </span>
+        </div>
+        <pre id="output" class="pg-output empty" aria-live="polite">「▶ 実行する」を押すと結果が表示されます。</pre>
+      </div>
+    </div>
+  </div>
+
+  <p class="privacy-note">実行はこのページの中だけで行われ、コードや入力内容は外部へ送信されません。</p>
+
+  <details class="ref-box" open>
+    <summary>このプレイグラウンドで使える構文・組み込み早見表</summary>
+    <div class="ref-body">
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>カテゴリ</th>
+                <th>使えるもの</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="nowrap">基本構文</td>
+                <td><code>say</code> / <code>add</code> / 代入 / <code>if</code>・<code>else</code> / <code>repeat</code> / <code>while</code> / <code>break</code> / <code>continue</code> / <code>recipe</code>・<code>serve</code> / <code>try</code>・<code>rescue</code> / <code>ask</code></td>
+              </tr>
+              <tr>
+                <td class="nowrap">文字列</td>
+                <td><code>upper</code> / <code>lower</code> / <code>trim</code> / <code>count</code> / <code>split</code> / <code>join</code> / <code>replace</code> / <code>contains</code> / <code>starts_with</code> / <code>ends_with</code> / <code>reverse</code></td>
+              </tr>
+              <tr>
+                <td class="nowrap">リスト・辞書</td>
+                <td><code>push</code> / <code>pop</code> / <code>sort</code> / <code>reverse</code> / <code>count</code> / <code>keys</code> / <code>values</code> / <code>has</code> / <code>remove</code></td>
+              </tr>
+              <tr>
+                <td class="nowrap">数値・型変換</td>
+                <td><code>abs</code> / <code>floor</code> / <code>ceil</code> / <code>sqrt</code> / <code>round</code> / <code>min</code> / <code>max</code> / <code>random</code> / <code>type_of</code> / <code>text</code> / <code>number</code></td>
+              </tr>
+              <tr>
+                <td class="nowrap">非対応（本体のみ）</td>
+                <td><code>import</code>、ファイル入出力、<code>asl format</code> / <code>check</code> / <code>lsp</code>、その他の組み込みレシピ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </details>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:none">
+      <span>🍅 Aurora Sauce Language — Code it. Mix it. Taste it.</span>
+      <span><a href="./">公式サイト</a> ・ <a href="https://github.com/aurora-sauce/aurorasauce">GitHub 本体</a> ・ <a href="https://github.com/aurora-sauce/aurorasauce/releases/tag/v2.71.0">リリース v2.71.0</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
 <script src="playground.js"></script>
 <script>
 "use strict";
@@ -104,35 +208,111 @@ const SAMPLES = {
     "add prices = {\"卵\": 200, \"牛乳\": 180};",
     "say prices[\"卵\"];",
   ].join("\n"),
+  loop: [
+    "# repeat と while の例",
+    "add count_up = 1;",
+    "while count_up <= 4 {",
+    "  say \"かき混ぜる \" + count_up + \" 回目\";",
+    "  count_up = count_up + 1;",
+    "}",
+    "say \"できあがり！\";",
+  ].join("\n"),
+  rescue: [
+    "# 0で割るエラーを受け止める例",
+    "try {",
+    "  say 10 / 0;",
+    "} rescue problem {",
+    "  say \"受け止めました: \" + problem;",
+    "}",
+  ].join("\n"),
   ask: [
     "add name = ask \"お名前は？\";",
     "say \"こんにちは、\" + name;",
   ].join("\n"),
 };
+
 const source = document.getElementById("source");
 const inputs = document.getElementById("inputs");
 const output = document.getElementById("output");
+const sampleSelect = document.getElementById("sample");
+const statusBadge = document.getElementById("status");
+const lineCount = document.getElementById("line-count");
+const sampleChips = Array.from(document.querySelectorAll(".sample-chip"));
+let currentSample = "pancake";
+
+function updateLineCount() {
+  const lines = source.value === "" ? 0 : source.value.split("\n").length;
+  lineCount.textContent = lines + " 行";
+}
+
+function setStatus(kind, label) {
+  statusBadge.className = "badge" + (kind ? " " + kind : "");
+  statusBadge.textContent = label;
+}
+
 function loadSample(name) {
+  if (!(name in SAMPLES)) return;
+  currentSample = name;
   source.value = SAMPLES[name];
   inputs.value = name === "ask" ? "オーロラ" : "";
+  sampleSelect.value = name;
+  sampleChips.forEach((chip) => {
+    chip.classList.toggle("active", chip.dataset.sample === name);
+  });
+  updateLineCount();
 }
-document.getElementById("sample").addEventListener("change", (event) => {
-  loadSample(event.target.value);
-});
-document.getElementById("run").addEventListener("click", () => {
+
+function executeCode() {
   const lines = inputs.value === "" ? [] : inputs.value.split("\n");
   try {
-    output.textContent = runPlayground(source.value, lines).join("\n");
-    output.classList.remove("err");
+    const result = runPlayground(source.value, lines);
+    output.classList.remove("err", "empty");
+    if (result.length === 0) {
+      output.textContent = "（出力はありません）";
+      output.classList.add("empty");
+      setStatus("badge-ok", "成功（0行）");
+    } else {
+      output.textContent = result.join("\n");
+      setStatus("badge-ok", "成功（" + result.length + "行）");
+    }
   } catch (error) {
     output.textContent = "❌ " + error.message;
+    output.classList.remove("empty");
     output.classList.add("err");
+    setStatus("badge-err", "エラー");
   }
+}
+
+sampleSelect.addEventListener("change", (event) => {
+  loadSample(event.target.value);
+});
+sampleChips.forEach((chip) => {
+  chip.addEventListener("click", () => {
+    loadSample(chip.dataset.sample);
+    executeCode();
+  });
+});
+document.getElementById("run").addEventListener("click", executeCode);
+document.getElementById("reset").addEventListener("click", () => {
+  loadSample(currentSample);
+  setStatus("", "リセット済み");
 });
 document.getElementById("clear").addEventListener("click", () => {
-  output.textContent = "";
+  output.textContent = "（出力を消去しました）";
+  output.classList.remove("err");
+  output.classList.add("empty");
+  setStatus("", "待機中");
 });
+source.addEventListener("input", updateLineCount);
+source.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+    event.preventDefault();
+    executeCode();
+  }
+});
+
 loadSample("pancake");
+executeCode();
 </script>
 </body>
 </html>
