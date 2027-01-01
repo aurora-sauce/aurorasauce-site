@@ -5,7 +5,7 @@
 # 🍅 Aurora Sauce Language 公式サイト
 
 Aurora Sauce Language の公式サイトとブラウザ版プレイグラウンドです。
-ビルド不要の静的 HTML / CSS / JS で構成され、表示する版は本体リポジトリの最新リリース（現在は **v2.71.0**）に追随します。
+ビルド不要の静的 HTML / CSS / JS で構成され、サイト上の言語情報・ダウンロード案内は本体リポジトリの最新公開リリース（現在は **v2.71.0**）に追随します。サイト変更履歴の SemVer は本体と独立して管理します（現在のサイト版 **2.71.1**）。
 
 > **Code it. Mix it. Taste it.**
 
@@ -18,6 +18,7 @@ Aurora Sauce Language の公式サイトとブラウザ版プレイグラウン�
 | 公開先 | https://aurorasauce.vercel.app |
 | プレイグラウンド | https://aurorasauce.vercel.app/playground |
 | 追随する本体版 | `v2.71.0`（2026-12-31 公開） |
+| サイト変更履歴版 | `2.71.1`（サイト独自の版。導入対象の本体版は `v2.71.0`） |
 | 技術構成 | 静的 HTML / CSS / JavaScript（ビルド不要） |
 | ホスティング | Vercel（プロジェクト `aurorasauce`、ルート `./`、クリーンURL有効） |
 | ライセンス | Apache License 2.0（[LICENSE](LICENSE)） |
