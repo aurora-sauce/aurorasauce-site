@@ -5,7 +5,7 @@
 # 🍅 Aurora Sauce Language Official Site
 
 The official site and browser playground for [Aurora Sauce Language](https://github.com/aurora-sauce/aurorasauce).
-Built with static HTML / CSS / JS (no build step). The displayed version tracks the latest core release (**v2.71.0**).
+Built with static HTML / CSS / JS (no build step). Language and download information tracks the latest published core release (**v2.71.0**). The site's changelog uses an independent SemVer (**2.71.1**); it does not change the core version.
 
 > **Code it. Mix it. Taste it.**
 
@@ -18,6 +18,7 @@ Built with static HTML / CSS / JS (no build step). The displayed version tracks 
 | Live URL | https://aurorasauce.vercel.app |
 | Playground | https://aurorasauce.vercel.app/playground |
 | Core release tracked | `v2.71.0` (published 2026-12-31) |
+| Site changelog version | `2.71.1` (site-only; the core release remains `v2.71.0`) |
 | Stack | Static HTML / CSS / JavaScript (no build step) |
 | Hosting | Vercel (project `aurorasauce`, root `./`, clean URLs enabled) |
 | License | Apache License 2.0 ([LICENSE](LICENSE)) |

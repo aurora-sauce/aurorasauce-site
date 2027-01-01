@@ -14,6 +14,16 @@ assert.ok(playgroundHtml.includes('styles.css'));
 assert.ok(playgroundHtml.includes('site.js'));
 assert.ok(playgroundHtml.includes('playground.js'));
 
+// 💡 一覧でのサンプル選択とリセットはコード・出力を同期する
+assert.match(
+  playgroundHtml,
+  /sampleSelect\.addEventListener\("change",[\s\S]*?loadSample\(event\.target\.value\);\s*executeCode\(\);/,
+);
+assert.match(
+  playgroundHtml,
+  /getElementById\("reset"\)\.addEventListener\("click", \(\) => \{\s*loadSample\(currentSample\);\s*executeCode\(\);/,
+);
+
 // 💡 基本出力・変数・制御構文・関数・集合・例外処理
 assert.deepStrictEqual(runPlayground('say "こんにちは、オーロラ";'), ['こんにちは、オーロラ']);
 assert.deepStrictEqual(runPlayground('add x = 2 + 3;\nsay x;'), ['5']);

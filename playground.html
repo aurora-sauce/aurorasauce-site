@@ -285,6 +285,7 @@ function executeCode() {
 
 sampleSelect.addEventListener("change", (event) => {
   loadSample(event.target.value);
+  executeCode();
 });
 sampleChips.forEach((chip) => {
   chip.addEventListener("click", () => {
@@ -295,7 +296,7 @@ sampleChips.forEach((chip) => {
 document.getElementById("run").addEventListener("click", executeCode);
 document.getElementById("reset").addEventListener("click", () => {
   loadSample(currentSample);
-  setStatus("", "リセット済み");
+  executeCode();
 });
 document.getElementById("clear").addEventListener("click", () => {
   output.textContent = "（出力を消去しました）";
